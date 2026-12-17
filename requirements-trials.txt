@@ -1,0 +1,4 @@
+# Optional. Offline analysis and tests only require Python 3.11.
+httpx==0.28.1
+gigachat==0.2.3
+python-dotenv==1.2.2
