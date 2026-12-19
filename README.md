@@ -103,7 +103,7 @@
 
 **Мы сравнили 13 моделей на одних и тех же 200 парах ответов из AlpacaFarm.** Чаще всего выбор людей воспроизводила GigaChat-3-Ultra (154 из 200). Реже всего меняла решение при перестановке ответов GPT-6.3 Astra (12 из 200).
 
-[Полный отчёт по 13 моделям](docs/judge_comparison.md) · [Протокол экспериментов](docs/judge_trials.md) · [Сводная таблица](results/ultra_panel/judges.csv) · [Решения по каждой паре](results/ultra_panel/decisions.csv)
+[Презентация проекта (PPTX)](docs/K06_P6.pptx) · [Полный отчёт по 13 моделям](docs/judge_comparison.md) · [Протокол экспериментов](docs/judge_trials.md) · [Сводная таблица](results/ultra_panel/judges.csv) · [Решения по каждой паре](results/ultra_panel/decisions.csv)
 
 ### Как проверяли
 
