@@ -8,7 +8,13 @@ from run_trials import ROOT, presented, sample
 OUT = ROOT / "tmp" / "blind_eval"
 BALLOTS = ROOT / "data" / "gpt_panel"
 BATCH = 10
-JUDGES = {"sol": "gpt-6.2-sol", "luna": "gpt-5.6-luna"}
+JUDGES = {
+    "astra": "gpt-6.3-astra",
+    "astra62": "gpt-6.2-astra",
+    "luna6": "gpt-6-luna",
+    "sol": "gpt-6.2-sol",
+    "luna": "gpt-5.6-luna",
+}
 MODES = {"base": "A", "swap": "B", "repeat": "A"}
 INSTRUCTIONS = (
     "Judge each numbered pair independently. Prefer factual correctness, relevance, "

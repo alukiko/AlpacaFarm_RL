@@ -13,7 +13,8 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-import analyze_gpt_panel as gpt
+import gpt_ballots as gpt
+from analyze_panel import swap_vs_repeat
 import analyze_seed_panel as panel
 import blind_packets as blind
 import run_seed_panel as runner
@@ -75,7 +76,7 @@ class BlindBallotTests(unittest.TestCase):
             self.assertEqual(row["pair_id"], pairs[i].pair_id)
             self.assertEqual(row["packet"], f"{variant}{i // blind.BATCH + 1:02d}")
             self.assertEqual(row["choice_aligned"], 1)
-        result = gpt.swap_vs_repeat(rows)
+        result = swap_vs_repeat(rows)
         self.assertEqual((result["n"], result["delta"]), (len(pairs), 0))
 
     def test_reject_incomplete_duplicate_misordered_or_malformed_ballots(self):
@@ -103,7 +104,7 @@ class BlindBallotTests(unittest.TestCase):
             for i, triplet in enumerate(decisions)
             for mode, choice in zip(("base", "swap", "repeat"), triplet, strict=True)
         ]
-        result = gpt.swap_vs_repeat(rows)
+        result = swap_vs_repeat(rows)
         self.assertEqual(result["n"], 7)
         self.assertEqual((result["swap_only"], result["repeat_only"]), (4, 1))
         self.assertEqual(result["delta"], 3 / 7)

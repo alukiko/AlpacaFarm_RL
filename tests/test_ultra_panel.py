@@ -1,4 +1,4 @@
-"""Offline checks for the extended GigaChat and GPT comparison."""
+"""Offline checks for the joint comparison of 13 judges."""
 
 import sys
 import tempfile
@@ -7,14 +7,30 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-import analyze_gpt_panel as gpt
+import gpt_ballots as gpt
 from alpacafarm_rl.data import HumanPair
 from alpacafarm_rl.trial_stats import summarize
-from analyze_ultra import holm, majority
-from run_trials import GIGA, GIGA_MODELS
+from analyze_panel import NAMES, holm, majority, read_runs
+from run_trials import GIGA, GIGA_MODELS, sample
 
 
-class UltraPanelTests(unittest.TestCase):
+class PanelTests(unittest.TestCase):
+    def test_complete_panel_and_missing_decisions(self):
+        pairs = sample()
+        runs, paths = read_runs(pairs)
+        self.assertEqual(len(set(NAMES.values())), 13)
+        self.assertEqual(set(runs), set(NAMES))
+        self.assertEqual(len(set(paths)), 23)  # 5 GPT judges × 3 sessions + 8 logs.
+        self.assertEqual(sum(map(len, runs.values())), 6750)
+        missing = {
+            (key, r["mode"], r["pair_id"])
+            for key, rows in runs.items()
+            for r in rows if r["choice_aligned"] is None
+        }
+        self.assertEqual(
+            missing, {("luna6", "base", pairs[81].pair_id), ("light", "swap", pairs[54].pair_id)}
+        )
+
     def test_ultra_does_not_change_the_original_panel(self):
         self.assertEqual(
             GIGA,

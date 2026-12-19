@@ -1,20 +1,25 @@
-"""Reproduce the Ultra and five-GPT comparison from saved, blinded decisions."""
+"""Compare every judge on the same blinded pairs, including missing decisions."""
 
 import csv
 import json
 from collections import Counter
+from statistics import mean
 
-from analyze_gpt_panel import align, describe, load_ballots
-from analyze_trials import by_pair, condition_summary, contrast, load_run
+from analyze_trials import (
+    LABELS, by_pair, compare_length, condition_summary, contrast, load_run,
+)
 from blind_packets import BALLOTS, JUDGES, MODES, fingerprints
-from run_trials import DEST, GIGA, GIGA_MODELS, ROOT, SOURCE_SHA, sample
+from gpt_ballots import align, load_ballots
+from run_trials import DEST, GIGA, GIGA_MODELS, MODELS, ROOT, SOURCE_SHA, sample
 from run_ultra import DATA
+from alpacafarm_rl.analysis import length_choice
 from alpacafarm_rl.data import sha256_file
+from alpacafarm_rl.trial_stats import bootstrap_interval, discordance
 
+# The presentation links to this directory. It now includes all 13 judges.
 OUT = ROOT / "results" / "ultra_panel"
-ADDED = {"astra": "gpt-6.3-astra", "astra62": "gpt-6.2-astra", "luna6": "gpt-6-luna"}
-GPT = {**ADDED, **JUDGES}
-NAMES = {**GPT, "ultra": GIGA_MODELS["ultra"], **GIGA, "vote": "GPT 3/5"}
+NAMES = {**JUDGES, "ultra": GIGA_MODELS["ultra"], **LABELS}
+VOTE = "GPT 3/5"
 COMPARISONS = [
     ("ultra", "light"),
     ("ultra", "pro"),
@@ -25,6 +30,34 @@ COMPARISONS = [
     ("vote", "astra"),
     ("vote", "luna"),
 ]
+
+
+def swap_vs_repeat(rows):
+    """Paired excess disagreement. Both outcomes use the same reference call."""
+    delta = []
+    for d in by_pair(rows).values():
+        if any(d.get(k) is None for k in MODES):
+            continue
+        delta.append(int(d["base"] != d["swap"]) - int(d["base"] != d["repeat"]))
+    swap_only, repeat_only, p = discordance(delta)
+    return {
+        "n": len(delta),
+        "swap_only": swap_only,
+        "repeat_only": repeat_only,
+        "delta": mean(delta),
+        "paired_95": bootstrap_interval(delta),
+        "p": p,
+    }
+
+
+def describe(rows, pairs):
+    unequal = [p for p in pairs if length_choice(p.output_1, p.output_2)]
+    return {
+        "stats": condition_summary(rows),
+        "swap_vs_repeat": swap_vs_repeat(rows),
+        "length": compare_length(rows, pairs),
+        "length_without_ties": compare_length(rows, unequal),
+    }
 
 
 def majority(choices):
@@ -50,17 +83,17 @@ def vote_panel(runs, pairs):
     # All five models saw the same orientation in each session.
     positions = {
         key: {(r["pair_id"], r["mode"]): r["choice_presented"] for r in runs[key]}
-        for key in GPT
+        for key in JUDGES
     }
     rows = []
     for mode in MODES:
         for i, pair in enumerate(pairs, 1):
-            votes = [positions[key][pair.pair_id, mode] for key in GPT]
+            votes = [positions[key][pair.pair_id, mode] for key in JUDGES]
             choice = majority(votes)
             rows.append(
                 {
                     "provider": "derived",
-                    "model": NAMES["vote"],
+                    "model": VOTE,
                     "id": i,
                     "support": votes.count(choice) if choice else 0,
                     "valid_votes": 5 - votes.count(None),
@@ -92,9 +125,9 @@ def consensus(rows):
 
 
 def read_runs(pairs):
-    paths = [BALLOTS / f"{alias}_{i}.txt" for alias in GPT for i in (1, 2, 3)]
-    runs = {k: load_ballots(k, pairs, judges=GPT, allow_missing=True) for k in GPT}
-    for alias in ("ultra", *GIGA):
+    paths = [BALLOTS / f"{alias}_{i}.txt" for alias in JUDGES for i in (1, 2, 3)]
+    runs = {k: load_ballots(k, pairs, allow_missing=True) for k in JUDGES}
+    for alias in ("ultra", *GIGA, *MODELS):
         path = (DATA if alias == "ultra" else DEST) / f"{alias}_direct_0.jsonl"
         rows = load_run(path, pairs)
         repeat = len(pairs) if alias == "ultra" else 50
@@ -108,7 +141,6 @@ def read_runs(pairs):
             raise ValueError(f"Mixed versions for {alias}")
         paths.append(path)
         runs[alias] = rows
-    runs["vote"] = vote_panel(runs, pairs)
     return runs, paths
 
 
@@ -121,14 +153,33 @@ def compare(runs):
     return results
 
 
-def overview(key, result):
+def overview(key, result, rows):
     stats = result["stats"]
     b, s, r = (stats[m] for m in MODES)
+
+    # Per-show agreement includes a valid swap/repeat even when base is missing.
+    def agreement(mode):
+        valid = [x for x in rows if x["mode"] == mode and x["choice_aligned"] is not None]
+        return len(valid), sum(x["choice_aligned"] == x["human_majority"] for x in valid)
+
+    swap_n, swap_matches = agreement("swap")
+    repeat_n, repeat_matches = agreement("repeat")
+    first = result["first50"]
+    if any(first[mode]["n"] != 50 for mode in MODES):
+        raise ValueError(f"{key}: the first 50 pairs need all three decisions")
     return {
         "model": NAMES[key],
         "base_eligible": b["n"],
         "base_matches": b["matches"],
         "base_rate": b["agreement"],
+        "unanimous_n": stats["groups"]["4:0"]["n"],
+        "unanimous_matches": stats["groups"]["4:0"]["matches"],
+        "majority_3_1_n": stats["groups"]["3:1"]["n"],
+        "majority_3_1_matches": stats["groups"]["3:1"]["matches"],
+        "swap_valid": swap_n,
+        "swap_matches": swap_matches,
+        "repeat_valid": repeat_n,
+        "repeat_matches": repeat_matches,
         "both_orders_n": s["n"],
         "balanced_rate": s["balanced"],
         "swap_changes": s["flips"],
@@ -141,6 +192,8 @@ def overview(key, result):
         "stable_n": s["stable"],
         "stable_matches": s["stable_matches"],
         "stable_agreement": s["stable_agreement"],
+        "first50_swap_changes": first["swap"]["flips"],
+        "first50_repeat_changes": first["repeat"]["flips"],
         "swap_vs_repeat_p": result["swap_vs_repeat"]["p"],
         "swap_vs_repeat_holm": result["swap_vs_repeat"].get("p_holm"),
     }
@@ -167,7 +220,7 @@ def build():
             "first50": condition_summary(first),
             **describe(rows, pairs),
         }
-    judges = [results[k]["swap_vs_repeat"] for k in NAMES if k != "vote"]
+    judges = [results[k]["swap_vs_repeat"] for k in NAMES]
     for row, value in zip(judges, holm([r["p"] for r in judges]), strict=True):
         row["p_holm"] = value
     choices = [
@@ -181,21 +234,20 @@ def build():
             "presented_swapped": r["presented_swapped"],
             "choice_presented": r["choice_presented"],
             "choice_aligned": r["choice_aligned"],
-            "valid_votes": r.get("valid_votes"),
-            "support": r.get("support"),
         }
         for k, rows in runs.items()
         for r in rows
     ]
+    votes = vote_panel(runs, pairs)
     report = {
         "sample": len(pairs),
         "source_sha256": SOURCE_SHA,
-        "new_gpt": list(ADDED.values()),
+        "gpt": list(JUDGES.values()),
         "gpt_effort": "medium",
         "gpt_sessions_per_model": 3,
-        "new_gpt_attempted": sum(len(runs[k]) for k in ADDED),
-        "new_gpt_valid": sum(
-            r["choice_aligned"] is not None for k in ADDED for r in runs[k]
+        "gpt_attempted": sum(len(runs[k]) for k in JUDGES),
+        "gpt_valid": sum(
+            r["choice_aligned"] is not None for k in JUDGES for r in runs[k]
         ),
         "ultra_calls": len(runs["ultra"]),
         "ultra_tokens": {
@@ -208,13 +260,15 @@ def build():
             if r["choice_aligned"] is None
         ],
         "judges": results,
-        "comparisons": compare(runs),
-        "support": consensus(runs["vote"]),
+        "comparisons": compare({**runs, "vote": votes}),
+        "gpt_majority": describe(votes, pairs),
+        "support": consensus(votes),
         "packet_sha256": {v: fingerprints(pairs, v) for v in ("A", "B")},
         "files": {p.relative_to(ROOT).as_posix(): sha256_file(p) for p in paths},
     }
     OUT.mkdir(exist_ok=True, parents=True)
-    save_table("judges.csv", [overview(k, r) for k, r in results.items()])
+    table = [overview(k, result, runs[k]) for k, result in results.items()]
+    save_table("judges.csv", sorted(table, key=lambda row: -row["base_rate"]))
     save_table("decisions.csv", choices)
     (OUT / "summary.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",

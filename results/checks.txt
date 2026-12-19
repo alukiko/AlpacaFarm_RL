@@ -3,7 +3,8 @@ Run from the repository root with Python 3.11 or later:
 python scripts/check_submission.py
 
 The checker verifies the P6 presentation, source checksums, sample and vote counts.
-It rebuilds all 27 CSV, HTML and JSON outputs in a temporary directory, compares
+It also checks the Markdown tables against the rebuilt metrics for all 13 judges.
+It rebuilds all 23 CSV, HTML and JSON outputs in a temporary directory, compares
 them with the published results and runs the offline unit tests. No API key is needed.
 It normalizes line endings and rounds paired_95 endpoints in seeds.json to
 14 decimals to account for floating-point summation differences between Python versions.
