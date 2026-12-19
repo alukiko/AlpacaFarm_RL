@@ -16,3 +16,24 @@ The human file is the analysis source. The GPT-4 file is retained to reproduce
 the pair-overlap audit that ruled out a direct judge comparison. It is not used
 to claim GPT-4 accuracy on these human-labeled pairs. The generated results
 are in [`../results/`](../results/).
+
+## Saved judgments as of 19 December 2026
+
+Each presentation of an answer pair counts once, including repeats and reversed
+orders. The totals count neither unique questions nor API requests. Each GPT
+log contains batches of ten choices. Analyses that reuse the same judgments
+do not add to the counts.
+
+| Experiment | Log files | Pair presentations | Valid choices | Analysis |
+|---|---:|---:|---:|---|
+| [First Qwen3 CPU experiment](generated/) | 3 | 300 | 300 | [Pilot](../docs/results_overview.md) |
+| [Seven judges, 16 settings and 273 new questions](judge_trials/) | 18 | 7,992 | 7,990 | [Trials](../docs/judge_trials.md) |
+| [Five seeds and a control repeat](seed_panel/) | 48 | 4,800 | 4,800 | [Seed comparison](../docs/seed_panel.md) |
+| [GigaChat-3-Ultra](ultra_panel/) | 1 | 600 | 600 | [Expanded panel](../docs/ultra_gpt.md) |
+| [Five GPT versions](gpt_panel/) | 15 | 3,000 | 2,999 | [Individual decisions](../results/ultra_panel/decisions.csv) |
+| **Total** | **85** | **16,692** | **16,689** | [All 13 judges](../docs/judge_comparison.md) |
+
+Two missing choices belong to GigaChat-3-Lightning in different settings and
+one to GPT-6 Luna. The [voting analysis](../docs/committee.md) combines saved
+choices on the same 200 pairs. The [offline checker](../scripts/check_submission.py)
+rebuilds the analyses without contacting a model provider.

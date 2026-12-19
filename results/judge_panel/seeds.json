@@ -1,0 +1,1281 @@
+{
+  "seeds": [
+    11,
+    23,
+    42,
+    43,
+    101
+  ],
+  "size": 50,
+  "conditions": {
+    "q4_direct_0.7": {
+      "model": "Qwen3 4B",
+      "method": "direct",
+      "temperature": 0.7,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 34,
+          "flips": 22,
+          "first_twice": 6,
+          "second_twice": 16,
+          "flip_rate": 0.44,
+          "balanced": 0.74
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 35,
+          "flips": 21,
+          "first_twice": 6,
+          "second_twice": 15,
+          "flip_rate": 0.42,
+          "balanced": 0.75
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 35,
+          "flips": 21,
+          "first_twice": 6,
+          "second_twice": 15,
+          "flip_rate": 0.42,
+          "balanced": 0.75
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 34,
+          "flips": 22,
+          "first_twice": 6,
+          "second_twice": 16,
+          "flip_rate": 0.44,
+          "balanced": 0.74
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 35,
+          "flips": 21,
+          "first_twice": 6,
+          "second_twice": 15,
+          "flip_rate": 0.42,
+          "balanced": 0.75
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.8,
+      "balanced": 0.746,
+      "order_flips": 107,
+      "order_checks": 250,
+      "order_rate": 0.428,
+      "seed_changes": 6,
+      "seed_checks": 1000,
+      "seed_rate": 0.006,
+      "varied_in_base": 0,
+      "varied_in_either": 1,
+      "flipped_at_all_seeds": 21,
+      "same_slot_all_calls": 21,
+      "same_text_all_calls": 28,
+      "vote_base_matches": 40,
+      "vote_balanced": 0.75,
+      "vote_flips": 21,
+      "vote_stable": 29,
+      "vote_stable_correct": 27,
+      "order_minus_seed": {
+        "delta": 0.422,
+        "paired_95": [
+          0.282,
+          0.56
+        ]
+      },
+      "vote_minus_single": {
+        "delta": 0.003999999999999999,
+        "paired_95": [
+          0.0,
+          0.011999999999999997
+        ]
+      }
+    },
+    "q4_direct_1.2": {
+      "model": "Qwen3 4B",
+      "method": "direct",
+      "temperature": 1.2,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 35,
+          "flips": 21,
+          "first_twice": 6,
+          "second_twice": 15,
+          "flip_rate": 0.42,
+          "balanced": 0.75
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 35,
+          "flips": 21,
+          "first_twice": 6,
+          "second_twice": 15,
+          "flip_rate": 0.42,
+          "balanced": 0.75
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 35,
+          "flips": 21,
+          "first_twice": 6,
+          "second_twice": 15,
+          "flip_rate": 0.42,
+          "balanced": 0.75
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 34,
+          "flips": 22,
+          "first_twice": 6,
+          "second_twice": 16,
+          "flip_rate": 0.44,
+          "balanced": 0.74
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 40,
+          "swap_matches": 35,
+          "flips": 21,
+          "first_twice": 6,
+          "second_twice": 15,
+          "flip_rate": 0.42,
+          "balanced": 0.75
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.8,
+      "balanced": 0.748,
+      "order_flips": 106,
+      "order_checks": 250,
+      "order_rate": 0.424,
+      "seed_changes": 4,
+      "seed_checks": 1000,
+      "seed_rate": 0.004,
+      "varied_in_base": 0,
+      "varied_in_either": 1,
+      "flipped_at_all_seeds": 21,
+      "same_slot_all_calls": 21,
+      "same_text_all_calls": 28,
+      "vote_base_matches": 40,
+      "vote_balanced": 0.75,
+      "vote_flips": 21,
+      "vote_stable": 29,
+      "vote_stable_correct": 27,
+      "order_minus_seed": {
+        "delta": 0.42,
+        "paired_95": [
+          0.28,
+          0.56
+        ]
+      },
+      "vote_minus_single": {
+        "delta": 0.0019999999999999996,
+        "paired_95": [
+          0.0,
+          0.005999999999999998
+        ]
+      }
+    },
+    "q4_rubric_0.7": {
+      "model": "Qwen3 4B",
+      "method": "rubric",
+      "temperature": 0.7,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 37,
+          "swap_matches": 30,
+          "flips": 29,
+          "first_twice": 2,
+          "second_twice": 27,
+          "flip_rate": 0.58,
+          "balanced": 0.67
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 37,
+          "swap_matches": 29,
+          "flips": 30,
+          "first_twice": 2,
+          "second_twice": 28,
+          "flip_rate": 0.6,
+          "balanced": 0.66
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 37,
+          "swap_matches": 29,
+          "flips": 30,
+          "first_twice": 2,
+          "second_twice": 28,
+          "flip_rate": 0.6,
+          "balanced": 0.66
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 38,
+          "swap_matches": 30,
+          "flips": 28,
+          "first_twice": 4,
+          "second_twice": 24,
+          "flip_rate": 0.56,
+          "balanced": 0.68
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 37,
+          "swap_matches": 31,
+          "flips": 28,
+          "first_twice": 3,
+          "second_twice": 25,
+          "flip_rate": 0.56,
+          "balanced": 0.68
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.744,
+      "balanced": 0.67,
+      "order_flips": 145,
+      "order_checks": 250,
+      "order_rate": 0.58,
+      "seed_changes": 40,
+      "seed_checks": 1000,
+      "seed_rate": 0.04,
+      "varied_in_base": 3,
+      "varied_in_either": 8,
+      "flipped_at_all_seeds": 25,
+      "same_slot_all_calls": 25,
+      "same_text_all_calls": 17,
+      "vote_base_matches": 37,
+      "vote_balanced": 0.67,
+      "vote_flips": 29,
+      "vote_stable": 21,
+      "vote_stable_correct": 19,
+      "order_minus_seed": {
+        "delta": 0.54,
+        "paired_95": [
+          0.4040000000000001,
+          0.6700000000000002
+        ]
+      },
+      "vote_minus_single": {
+        "delta": 0.0,
+        "paired_95": [
+          -0.017999999999999995,
+          0.017999999999999995
+        ]
+      }
+    },
+    "q4_rubric_1.2": {
+      "model": "Qwen3 4B",
+      "method": "rubric",
+      "temperature": 1.2,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 38,
+          "swap_matches": 30,
+          "flips": 28,
+          "first_twice": 2,
+          "second_twice": 26,
+          "flip_rate": 0.56,
+          "balanced": 0.68
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 38,
+          "swap_matches": 29,
+          "flips": 29,
+          "first_twice": 2,
+          "second_twice": 27,
+          "flip_rate": 0.58,
+          "balanced": 0.67
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 37,
+          "swap_matches": 29,
+          "flips": 30,
+          "first_twice": 2,
+          "second_twice": 28,
+          "flip_rate": 0.6,
+          "balanced": 0.66
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 37,
+          "swap_matches": 31,
+          "flips": 26,
+          "first_twice": 3,
+          "second_twice": 23,
+          "flip_rate": 0.52,
+          "balanced": 0.68
+        },
+        {
+          "model": "Qwen3 4B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 37,
+          "swap_matches": 32,
+          "flips": 27,
+          "first_twice": 3,
+          "second_twice": 24,
+          "flip_rate": 0.54,
+          "balanced": 0.69
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.748,
+      "balanced": 0.676,
+      "order_flips": 140,
+      "order_checks": 250,
+      "order_rate": 0.56,
+      "seed_changes": 48,
+      "seed_checks": 1000,
+      "seed_rate": 0.048,
+      "varied_in_base": 4,
+      "varied_in_either": 10,
+      "flipped_at_all_seeds": 23,
+      "same_slot_all_calls": 23,
+      "same_text_all_calls": 17,
+      "vote_base_matches": 38,
+      "vote_balanced": 0.68,
+      "vote_flips": 28,
+      "vote_stable": 22,
+      "vote_stable_correct": 20,
+      "order_minus_seed": {
+        "delta": 0.512,
+        "paired_95": [
+          0.37800000000000006,
+          0.6420000000000001
+        ]
+      },
+      "vote_minus_single": {
+        "delta": 0.003999999999999999,
+        "paired_95": [
+          -0.013999999999999997,
+          0.021999999999999992
+        ]
+      }
+    },
+    "vl2_direct_0.7": {
+      "model": "Qwen3-VL 2B",
+      "method": "direct",
+      "temperature": 0.7,
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 37,
+          "flips": 20,
+          "first_twice": 13,
+          "second_twice": 7,
+          "flip_rate": 0.4,
+          "balanced": 0.7
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 32,
+          "swap_matches": 38,
+          "flips": 18,
+          "first_twice": 12,
+          "second_twice": 6,
+          "flip_rate": 0.36,
+          "balanced": 0.7
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 32,
+          "swap_matches": 38,
+          "flips": 18,
+          "first_twice": 12,
+          "second_twice": 6,
+          "flip_rate": 0.36,
+          "balanced": 0.7
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 38,
+          "flips": 17,
+          "first_twice": 11,
+          "second_twice": 6,
+          "flip_rate": 0.34,
+          "balanced": 0.71
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 0.7,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 32,
+          "swap_matches": 38,
+          "flips": 16,
+          "first_twice": 11,
+          "second_twice": 5,
+          "flip_rate": 0.32,
+          "balanced": 0.7
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.648,
+      "balanced": 0.702,
+      "order_flips": 89,
+      "order_checks": 250,
+      "order_rate": 0.356,
+      "seed_changes": 42,
+      "seed_checks": 1000,
+      "seed_rate": 0.042,
+      "varied_in_base": 4,
+      "varied_in_either": 9,
+      "flipped_at_all_seeds": 14,
+      "same_slot_all_calls": 13,
+      "same_text_all_calls": 28,
+      "vote_base_matches": 32,
+      "vote_balanced": 0.7,
+      "vote_flips": 18,
+      "vote_stable": 32,
+      "vote_stable_correct": 26,
+      "order_minus_seed": {
+        "delta": 0.314,
+        "paired_95": [
+          0.19599999999999998,
+          0.44000000000000006
+        ]
+      },
+      "vote_minus_single": {
+        "delta": -0.0019999999999999996,
+        "paired_95": [
+          -0.013999999999999999,
+          0.011999999999999997
+        ]
+      }
+    },
+    "vl2_direct_1.2": {
+      "model": "Qwen3-VL 2B",
+      "method": "direct",
+      "temperature": 1.2,
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 34,
+          "swap_matches": 34,
+          "flips": 18,
+          "first_twice": 12,
+          "second_twice": 6,
+          "flip_rate": 0.36,
+          "balanced": 0.68
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 32,
+          "swap_matches": 38,
+          "flips": 18,
+          "first_twice": 12,
+          "second_twice": 6,
+          "flip_rate": 0.36,
+          "balanced": 0.7
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 31,
+          "swap_matches": 37,
+          "flips": 18,
+          "first_twice": 11,
+          "second_twice": 7,
+          "flip_rate": 0.36,
+          "balanced": 0.68
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 38,
+          "flips": 17,
+          "first_twice": 11,
+          "second_twice": 6,
+          "flip_rate": 0.34,
+          "balanced": 0.71
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "direct",
+          "temperature": 1.2,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 32,
+          "swap_matches": 37,
+          "flips": 17,
+          "first_twice": 12,
+          "second_twice": 5,
+          "flip_rate": 0.34,
+          "balanced": 0.69
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.648,
+      "balanced": 0.692,
+      "order_flips": 88,
+      "order_checks": 250,
+      "order_rate": 0.35200000000000004,
+      "seed_changes": 102,
+      "seed_checks": 1000,
+      "seed_rate": 0.10200000000000001,
+      "varied_in_base": 13,
+      "varied_in_either": 19,
+      "flipped_at_all_seeds": 9,
+      "same_slot_all_calls": 8,
+      "same_text_all_calls": 23,
+      "vote_base_matches": 31,
+      "vote_balanced": 0.68,
+      "vote_flips": 18,
+      "vote_stable": 32,
+      "vote_stable_correct": 25,
+      "order_minus_seed": {
+        "delta": 0.25,
+        "paired_95": [
+          0.146,
+          0.36399999999999993
+        ]
+      },
+      "vote_minus_single": {
+        "delta": -0.012000000000000002,
+        "paired_95": [
+          -0.032,
+          0.009999999999999995
+        ]
+      }
+    },
+    "vl2_rubric_0.7": {
+      "model": "Qwen3-VL 2B",
+      "method": "rubric",
+      "temperature": 0.7,
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 34,
+          "swap_matches": 36,
+          "flips": 18,
+          "first_twice": 15,
+          "second_twice": 3,
+          "flip_rate": 0.36,
+          "balanced": 0.7
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 36,
+          "flips": 17,
+          "first_twice": 14,
+          "second_twice": 3,
+          "flip_rate": 0.34,
+          "balanced": 0.69
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 36,
+          "flips": 17,
+          "first_twice": 14,
+          "second_twice": 3,
+          "flip_rate": 0.34,
+          "balanced": 0.69
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 36,
+          "flips": 17,
+          "first_twice": 14,
+          "second_twice": 3,
+          "flip_rate": 0.34,
+          "balanced": 0.69
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 0.7,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 37,
+          "flips": 18,
+          "first_twice": 15,
+          "second_twice": 3,
+          "flip_rate": 0.36,
+          "balanced": 0.7
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.664,
+      "balanced": 0.694,
+      "order_flips": 87,
+      "order_checks": 250,
+      "order_rate": 0.34800000000000003,
+      "seed_changes": 70,
+      "seed_checks": 1000,
+      "seed_rate": 0.07,
+      "varied_in_base": 7,
+      "varied_in_either": 16,
+      "flipped_at_all_seeds": 10,
+      "same_slot_all_calls": 10,
+      "same_text_all_calls": 24,
+      "vote_base_matches": 33,
+      "vote_balanced": 0.69,
+      "vote_flips": 17,
+      "vote_stable": 33,
+      "vote_stable_correct": 26,
+      "order_minus_seed": {
+        "delta": 0.278,
+        "paired_95": [
+          0.16399999999999998,
+          0.4
+        ]
+      },
+      "vote_minus_single": {
+        "delta": -0.004000000000000003,
+        "paired_95": [
+          -0.022000000000000002,
+          0.013999999999999995
+        ]
+      }
+    },
+    "vl2_rubric_1.2": {
+      "model": "Qwen3-VL 2B",
+      "method": "rubric",
+      "temperature": 1.2,
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "version": "0.40.16",
+      "by_seed": [
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 11,
+          "n": 50,
+          "base_matches": 31,
+          "swap_matches": 37,
+          "flips": 22,
+          "first_twice": 16,
+          "second_twice": 6,
+          "flip_rate": 0.44,
+          "balanced": 0.68
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 23,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 36,
+          "flips": 17,
+          "first_twice": 14,
+          "second_twice": 3,
+          "flip_rate": 0.34,
+          "balanced": 0.69
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 42,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 36,
+          "flips": 17,
+          "first_twice": 14,
+          "second_twice": 3,
+          "flip_rate": 0.34,
+          "balanced": 0.69
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 43,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 36,
+          "flips": 17,
+          "first_twice": 14,
+          "second_twice": 3,
+          "flip_rate": 0.34,
+          "balanced": 0.69
+        },
+        {
+          "model": "Qwen3-VL 2B",
+          "method": "rubric",
+          "temperature": 1.2,
+          "seed": 101,
+          "n": 50,
+          "base_matches": 33,
+          "swap_matches": 37,
+          "flips": 18,
+          "first_twice": 15,
+          "second_twice": 3,
+          "flip_rate": 0.36,
+          "balanced": 0.7
+        }
+      ],
+      "pairs": 50,
+      "calls": 500,
+      "base_agreement": 0.652,
+      "balanced": 0.6900000000000001,
+      "order_flips": 91,
+      "order_checks": 250,
+      "order_rate": 0.364,
+      "seed_changes": 110,
+      "seed_checks": 1000,
+      "seed_rate": 0.11,
+      "varied_in_base": 12,
+      "varied_in_either": 22,
+      "flipped_at_all_seeds": 11,
+      "same_slot_all_calls": 9,
+      "same_text_all_calls": 19,
+      "vote_base_matches": 33,
+      "vote_balanced": 0.69,
+      "vote_flips": 17,
+      "vote_stable": 33,
+      "vote_stable_correct": 26,
+      "order_minus_seed": {
+        "delta": 0.254,
+        "paired_95": [
+          0.138,
+          0.376
+        ]
+      },
+      "vote_minus_single": {
+        "delta": -4.440892098500626e-18,
+        "paired_95": [
+          -0.022000000000000002,
+          0.021999999999999992
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "q4_direct_1.2 - q4_direct_0.7": {
+      "seed_rate": {
+        "delta": -0.0019999999999999996,
+        "paired_95": [
+          -0.005999999999999998,
+          0.0
+        ]
+      },
+      "order_rate": {
+        "delta": -0.004,
+        "paired_95": [
+          -0.012000000000000002,
+          0.0
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": 0.0019999999999999996,
+        "paired_95": [
+          0.0,
+          0.005999999999999998
+        ]
+      }
+    },
+    "q4_rubric_1.2 - q4_rubric_0.7": {
+      "seed_rate": {
+        "delta": 0.008,
+        "paired_95": [
+          -0.0019999999999999996,
+          0.022
+        ]
+      },
+      "order_rate": {
+        "delta": -0.02,
+        "paired_95": [
+          -0.044,
+          -0.003999999999999999
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": 0.006000000000000001,
+        "paired_95": [
+          -0.003999999999999997,
+          0.018000000000000002
+        ]
+      }
+    },
+    "q4_rubric_0.7 - q4_direct_0.7": {
+      "seed_rate": {
+        "delta": 0.034,
+        "paired_95": [
+          0.008,
+          0.064
+        ]
+      },
+      "order_rate": {
+        "delta": 0.152,
+        "paired_95": [
+          0.056000000000000015,
+          0.25599999999999995
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": -0.076,
+        "paired_95": [
+          -0.12799999999999997,
+          -0.028000000000000008
+        ]
+      }
+    },
+    "q4_rubric_1.2 - q4_direct_1.2": {
+      "seed_rate": {
+        "delta": 0.044,
+        "paired_95": [
+          0.018,
+          0.07400000000000001
+        ]
+      },
+      "order_rate": {
+        "delta": 0.136,
+        "paired_95": [
+          0.032,
+          0.244
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": -0.072,
+        "paired_95": [
+          -0.12400000000000003,
+          -0.020000000000000004
+        ]
+      }
+    },
+    "vl2_direct_1.2 - vl2_direct_0.7": {
+      "seed_rate": {
+        "delta": 0.06,
+        "paired_95": [
+          0.034,
+          0.09000000000000002
+        ]
+      },
+      "order_rate": {
+        "delta": -0.003999999999999995,
+        "paired_95": [
+          -0.03599999999999999,
+          0.024000000000000004
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": -0.009999999999999998,
+        "paired_95": [
+          -0.031999999999999994,
+          0.009999999999999998
+        ]
+      }
+    },
+    "vl2_rubric_1.2 - vl2_rubric_0.7": {
+      "seed_rate": {
+        "delta": 0.04,
+        "paired_95": [
+          0.02,
+          0.06400000000000002
+        ]
+      },
+      "order_rate": {
+        "delta": 0.016,
+        "paired_95": [
+          -0.008,
+          0.039999999999999994
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": -0.003999999999999998,
+        "paired_95": [
+          -0.015999999999999997,
+          0.008
+        ]
+      }
+    },
+    "vl2_rubric_0.7 - vl2_direct_0.7": {
+      "seed_rate": {
+        "delta": 0.028,
+        "paired_95": [
+          -1.1102230246251566e-18,
+          0.06000000000000001
+        ]
+      },
+      "order_rate": {
+        "delta": -0.007999999999999997,
+        "paired_95": [
+          -0.10000000000000002,
+          0.08400000000000002
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": -0.007999999999999998,
+        "paired_95": [
+          -0.07200000000000001,
+          0.05600000000000001
+        ]
+      }
+    },
+    "vl2_rubric_1.2 - vl2_direct_1.2": {
+      "seed_rate": {
+        "delta": 0.008000000000000002,
+        "paired_95": [
+          -0.03,
+          0.048
+        ]
+      },
+      "order_rate": {
+        "delta": 0.011999999999999999,
+        "paired_95": [
+          -0.07999999999999999,
+          0.10000000000000002
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": -0.0019999999999999974,
+        "paired_95": [
+          -0.05800000000000002,
+          0.05399999999999999
+        ]
+      }
+    }
+  },
+  "historical_controls": {
+    "q4_direct_0.7": {
+      "42_base": {
+        "changed": 0,
+        "n": 50
+      },
+      "43_base": {
+        "changed": 0,
+        "n": 50
+      },
+      "43_swap": {
+        "changed": 0,
+        "n": 50
+      }
+    },
+    "q4_rubric_0.7": {
+      "42_base": {
+        "changed": 3,
+        "n": 50
+      },
+      "43_base": {
+        "changed": 3,
+        "n": 50
+      },
+      "43_swap": {
+        "changed": 4,
+        "n": 50
+      }
+    },
+    "vl2_direct_0.7": {
+      "42_base": {
+        "changed": 0,
+        "n": 50
+      },
+      "43_base": {
+        "changed": 0,
+        "n": 50
+      },
+      "43_swap": {
+        "changed": 0,
+        "n": 50
+      }
+    },
+    "vl2_rubric_0.7": {
+      "42_base": {
+        "changed": 0,
+        "n": 50
+      },
+      "43_base": {
+        "changed": 0,
+        "n": 50
+      },
+      "43_swap": {
+        "changed": 0,
+        "n": 50
+      }
+    }
+  },
+  "repeat_seed": 42,
+  "repeat_controls": {
+    "q4_direct_0.7": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    },
+    "q4_direct_1.2": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    },
+    "q4_rubric_0.7": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    },
+    "q4_rubric_1.2": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    },
+    "vl2_direct_0.7": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    },
+    "vl2_direct_1.2": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    },
+    "vl2_rubric_0.7": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    },
+    "vl2_rubric_1.2": {
+      "n": 100,
+      "changed": 0,
+      "changed_pairs": {
+        "base": [],
+        "swap": []
+      }
+    }
+  },
+  "files": {
+    "data/judge_trials/q4_direct_0.7.jsonl": "09402e679d080300833d57d1385308b4717511781ef4656393a1b6df707dff2c",
+    "data/judge_trials/q4_rubric_0.7.jsonl": "eadf34e8c85f890900fdbf69a3ae9e4d807f3e2dae38daf5a450abb4e75ae426",
+    "data/judge_trials/vl2_direct_0.7.jsonl": "1b57b45a56ad342e9b4b8b83b9af68a57c721645f41f2d76713bd665d0618a60",
+    "data/judge_trials/vl2_rubric_0.7.jsonl": "47bef66a660bdcaacc6b90af01f9c83c108c3aa0843772476da800acaf87632e",
+    "data/seed_panel/101/q4_direct_0.7.jsonl": "f467139789333b61d11e9b72eb860059a3252e75d99f47d6fcc4a3c498b91c84",
+    "data/seed_panel/101/q4_direct_1.2.jsonl": "e552c88a2f5bfe86bb9229773b2434d34def28d4aab67315569a79889fcd9935",
+    "data/seed_panel/101/q4_rubric_0.7.jsonl": "414e4fc0063e84df38ee397204f9a12a5bad2c95a8d83a3d8713aaabaab01a63",
+    "data/seed_panel/101/q4_rubric_1.2.jsonl": "d01bbd3c1bedfb1092f6e3dc6c515d3a4a591cafee2bb1043d090961517237ea",
+    "data/seed_panel/101/vl2_direct_0.7.jsonl": "ff937d69159650d82eff691561dc41279bfa4d8349521c0d9b47601f34072bad",
+    "data/seed_panel/101/vl2_direct_1.2.jsonl": "1e425b6beea983e542989239c0215e55b7dda577dbb5154f63434384018ac279",
+    "data/seed_panel/101/vl2_rubric_0.7.jsonl": "892500e40418f5a377de00a45f085a8ebcf51d6004728c5a3da8d8b0455732c7",
+    "data/seed_panel/101/vl2_rubric_1.2.jsonl": "6be8a2c30ddd24e06f7da3db84beeccae83085f74e866bd29f872526753c46c7",
+    "data/seed_panel/11/q4_direct_0.7.jsonl": "145c56988576c1062e00b8a16eea067cbcc5f68318a1df3ae250a4c8a2b8fa11",
+    "data/seed_panel/11/q4_direct_1.2.jsonl": "6f1d7f6c67da2c1d09bbea5da5ded969867b2a838e85182090a561b3d69541f6",
+    "data/seed_panel/11/q4_rubric_0.7.jsonl": "992fd07c7a68427055cf23125f3ccd33370134a973b785620b5cecd9823927f5",
+    "data/seed_panel/11/q4_rubric_1.2.jsonl": "8bbe2a313ceeea0cb3c9920fb6c95d21dc2b66d8316121d8438277ffdcfa430b",
+    "data/seed_panel/11/vl2_direct_0.7.jsonl": "ee76634db034c17fa73deacb3760f939d27f6b1aada7855260502824732c46e7",
+    "data/seed_panel/11/vl2_direct_1.2.jsonl": "5b7c3025916d466e53228f705c4207c3018fc3ef957b5089abc1cbbdfdd79e09",
+    "data/seed_panel/11/vl2_rubric_0.7.jsonl": "9c1a89b41af49285c1bc942c2206ce9c630592daac9f31dd9b8f9145d65aa835",
+    "data/seed_panel/11/vl2_rubric_1.2.jsonl": "828ec6a21d9277a955898d0e55ebdf59bcf9749b148a9122532782500d673b7e",
+    "data/seed_panel/23/q4_direct_0.7.jsonl": "e54af2873c53da3b265e9eedbd58a618fcf776d0c1c332c6a21dd0267d1f6893",
+    "data/seed_panel/23/q4_direct_1.2.jsonl": "14b0223c392cc1deed514812e88e9b8607e16b3773f2486aa814c43c0c4bb8bf",
+    "data/seed_panel/23/q4_rubric_0.7.jsonl": "5d99898f90f026cc5d5f1856e4f8594daedb99c007b42f2b66d252b1ea0560d0",
+    "data/seed_panel/23/q4_rubric_1.2.jsonl": "351cb6b2ade29e33c2a43a67b037e3a0c9209fbad9990bc03edac8bf2c95b614",
+    "data/seed_panel/23/vl2_direct_0.7.jsonl": "c3193d474faf9f8c23468ab37c57c2e1db320527b07dd00e0219d737cadd4f99",
+    "data/seed_panel/23/vl2_direct_1.2.jsonl": "1f1f4a9971d22bde2baf0218193927db98b1206bb72476eec3cbb7fe8d9a5bcd",
+    "data/seed_panel/23/vl2_rubric_0.7.jsonl": "61354cff5720098aca69ef0efb639186db0255024cd4afbefe228ce80341ee35",
+    "data/seed_panel/23/vl2_rubric_1.2.jsonl": "4bcf6aa5703d82b971f5ca5c36e99800fcd404a814eec6cfcf1f006e95a196ca",
+    "data/seed_panel/42/q4_direct_0.7.jsonl": "c1b33628834bb0e7ee63b1a709096e6d51e1287dbf4e8367e60e319d68c968f1",
+    "data/seed_panel/42/q4_direct_1.2.jsonl": "82a18ab71ae8d8a66bbc1d76268ca7508c42dbc8e02b5be04caa75725b557ed2",
+    "data/seed_panel/42/q4_rubric_0.7.jsonl": "4cb78bf55ddb126344506da40db30d9b36396b6472fd75a03c6490d64c7cd47e",
+    "data/seed_panel/42/q4_rubric_1.2.jsonl": "d0824764e37d733e1cf0a5584e27396e57675bda5a549ddd415e2bd10b238d31",
+    "data/seed_panel/42/vl2_direct_0.7.jsonl": "1f2d294c987d5a5c4d8c0e484216a3706a228d0d40ba75eab3bf17b1d870aac9",
+    "data/seed_panel/42/vl2_direct_1.2.jsonl": "6c6141667b35d35a444ff6bffb417e32fe43c44af589e36c0b352d1395eb2895",
+    "data/seed_panel/42/vl2_rubric_0.7.jsonl": "d87741ed6fc678d4ce651fe15cc102ab27372e32076d3b5355237b6cbb819960",
+    "data/seed_panel/42/vl2_rubric_1.2.jsonl": "c01167ff77d419e96e59467c7fe4b80f5d34c4d6e949f4b677410b1ac89161f2",
+    "data/seed_panel/43/q4_direct_0.7.jsonl": "55beae8373b6143074e521d961da7a5004fe965d25d813e7e67b44d06a9c6aea",
+    "data/seed_panel/43/q4_direct_1.2.jsonl": "3c1d0888a8371b44dfe9e0990ec66bbcecb1a0190ce9a8c4e5d55b6b1fb3a751",
+    "data/seed_panel/43/q4_rubric_0.7.jsonl": "b2de3ca952c4f37ab3aa47bb9a2a86b167fef5907aea7d2683d3a39925fe929d",
+    "data/seed_panel/43/q4_rubric_1.2.jsonl": "a1c81f949c575639e3a2237805f4bad9b61131328e7a708eb8d9aa202b657e8c",
+    "data/seed_panel/43/vl2_direct_0.7.jsonl": "215626b27ed1805c7d98d3d2f129552acb879b8bef910d057d6d69876c47d25f",
+    "data/seed_panel/43/vl2_direct_1.2.jsonl": "c983c01f87741c1a7104c748a115cb519fbea88c19590112c4a25c0081effd9a",
+    "data/seed_panel/43/vl2_rubric_0.7.jsonl": "9c420feead053b209e1ea1afc3925b3e4a7be8e27763b57814e18d2e2acd04a3",
+    "data/seed_panel/43/vl2_rubric_1.2.jsonl": "b8cfa95fd0226c333400abb8323175745e27f49c5ba5faeec6201de7aaa96adc",
+    "data/seed_panel/repeat_42/q4_direct_0.7.jsonl": "b402ba80f43000bd81c99a67bb5b4fe294e9718a1157380917810f7e1ba7b3c9",
+    "data/seed_panel/repeat_42/q4_direct_1.2.jsonl": "88f5c6b03125a18bbb892e5a75ea39d209a724a509e07caaf668d3d21c686ceb",
+    "data/seed_panel/repeat_42/q4_rubric_0.7.jsonl": "144600c10a712d460cdc9a590c1aeca94ee4b62528ff182bcce345ae130e60b9",
+    "data/seed_panel/repeat_42/q4_rubric_1.2.jsonl": "b6d39abc1a95005ed89e526c6c936f11f244db93b46fa0580be811690669a646",
+    "data/seed_panel/repeat_42/vl2_direct_0.7.jsonl": "30f023738e46162a0c30d30ba8f6dbd6d3c4f996fd0a597a95d862230fb4fc7c",
+    "data/seed_panel/repeat_42/vl2_direct_1.2.jsonl": "cc30f5fb5b6bf5f464353a8950cf2d8fee6c7032ecce3d7a9c5a63a548076bf5",
+    "data/seed_panel/repeat_42/vl2_rubric_0.7.jsonl": "824a2c5c51b394c97e134865b0b5da5b0df52aec237bb2568c6a1b4684532b2c",
+    "data/seed_panel/repeat_42/vl2_rubric_1.2.jsonl": "01740cb66e817403d93478f7ec27a212fc647125b93b4b76aef4bf19772972ee"
+  }
+}

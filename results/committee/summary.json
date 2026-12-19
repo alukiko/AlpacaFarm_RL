@@ -1,0 +1,595 @@
+{
+  "models": {
+    "ultra": "GigaChat-3-Ultra",
+    "light": "GigaChat-3-Lightning",
+    "g2": "GigaChat-2",
+    "pro": "GigaChat-3-Pro",
+    "q4": "Qwen3 4B",
+    "vl2": "Qwen3-VL 2B",
+    "vl4": "Qwen3-VL 4B",
+    "llava": "LLaVA 7B",
+    "astra": "gpt-6.3-astra",
+    "astra62": "gpt-6.2-astra",
+    "luna6": "gpt-6-luna",
+    "sol": "gpt-6.2-sol",
+    "luna": "gpt-5.6-luna"
+  },
+  "fold_sizes": {
+    "0": 50,
+    "1": 31,
+    "2": 42,
+    "3": 39,
+    "4": 38
+  },
+  "leaders": {
+    "0": "ultra",
+    "1": "ultra",
+    "2": "ultra",
+    "3": "ultra",
+    "4": "ultra"
+  },
+  "oof_weights": {
+    "0": [
+      0.591117549,
+      0.136306359,
+      0.182217113,
+      0.138499294,
+      0.157097305,
+      0.00179785,
+      0.026799489,
+      -0.067003115,
+      0.107678678,
+      -0.029971053,
+      0.058211461,
+      -0.016289953,
+      0.237731846
+    ],
+    "1": [
+      0.476181725,
+      0.221615886,
+      0.199810027,
+      0.130627575,
+      0.175326955,
+      0.136998495,
+      0.02975126,
+      0.090454837,
+      0.064530632,
+      0.023513492,
+      0.170215982,
+      0.045676495,
+      0.183159108
+    ],
+    "2": [
+      0.611486789,
+      0.216803318,
+      0.156667531,
+      0.164267903,
+      0.142482605,
+      0.070251894,
+      0.0578643,
+      0.094167902,
+      0.034422847,
+      0.005238612,
+      0.164807096,
+      -0.044813609,
+      0.252891191
+    ],
+    "3": [
+      0.570069071,
+      0.194998483,
+      0.148305434,
+      0.200019482,
+      0.084745627,
+      -0.009343194,
+      0.009011343,
+      0.144140734,
+      0.074137626,
+      0.084913693,
+      0.162692059,
+      0.006353344,
+      0.180416526
+    ],
+    "4": [
+      0.488311194,
+      0.166031283,
+      0.158220757,
+      0.217215747,
+      0.098156894,
+      0.079857819,
+      0.030454025,
+      0.087174178,
+      0.071521292,
+      0.083525876,
+      0.084169906,
+      0.035111236,
+      0.196942011
+    ]
+  },
+  "methods": {
+    "ultra": {
+      "total": 200,
+      "accepted": 200,
+      "correct": 154,
+      "errors": 46,
+      "review": 0,
+      "coverage": 1.0,
+      "error": 0.23,
+      "wilson95": [
+        0.17709343259068805,
+        0.2930830436530359
+      ],
+      "presentations": 200
+    },
+    "selected_oof": {
+      "total": 200,
+      "accepted": 200,
+      "correct": 154,
+      "errors": 46,
+      "review": 0,
+      "coverage": 1.0,
+      "error": 0.23,
+      "wilson95": [
+        0.17709343259068805,
+        0.2930830436530359
+      ],
+      "presentations": 200
+    },
+    "stacked_one_order_oof": {
+      "total": 200,
+      "accepted": 200,
+      "correct": 151,
+      "errors": 49,
+      "review": 0,
+      "coverage": 1.0,
+      "error": 0.245,
+      "wilson95": [
+        0.1905686808903718,
+        0.30904243556203415
+      ],
+      "presentations": 2600
+    },
+    "majority_one_order": {
+      "total": 200,
+      "accepted": 200,
+      "correct": 145,
+      "errors": 55,
+      "review": 0,
+      "coverage": 1.0,
+      "error": 0.275,
+      "wilson95": [
+        0.21779700329307355,
+        0.34068339357669647
+      ],
+      "presentations": 2600
+    },
+    "ultra_stable": {
+      "total": 200,
+      "accepted": 158,
+      "correct": 131,
+      "errors": 27,
+      "review": 42,
+      "coverage": 0.79,
+      "error": 0.17088607594936708,
+      "wilson95": [
+        0.12018271008852661,
+        0.23721309715501349
+      ],
+      "presentations": 400
+    },
+    "majority_stable": {
+      "total": 200,
+      "accepted": 190,
+      "correct": 139,
+      "errors": 51,
+      "review": 10,
+      "coverage": 0.95,
+      "error": 0.26842105263157895,
+      "wilson95": [
+        0.21045916624294025,
+        0.33556158424366667
+      ],
+      "presentations": 5200
+    },
+    "stacked_oof": {
+      "total": 200,
+      "accepted": 200,
+      "correct": 147,
+      "errors": 53,
+      "review": 0,
+      "coverage": 1.0,
+      "error": 0.265,
+      "wilson95": [
+        0.2086815414710911,
+        0.3301757619262242
+      ],
+      "presentations": 5200
+    },
+    "cascade_1": {
+      "total": 200,
+      "accepted": 194,
+      "correct": 148,
+      "errors": 46,
+      "review": 6,
+      "coverage": 0.97,
+      "error": 0.23711340206185566,
+      "wilson95": [
+        0.182733529187067,
+        0.3017021365828476
+      ],
+      "presentations": 1408
+    },
+    "cascade_2": {
+      "total": 200,
+      "accepted": 188,
+      "correct": 146,
+      "errors": 42,
+      "review": 12,
+      "coverage": 0.94,
+      "error": 0.22340425531914893,
+      "wilson95": [
+        0.16974184226501818,
+        0.2881438481414321
+      ],
+      "presentations": 1408
+    },
+    "cascade_3": {
+      "total": 200,
+      "accepted": 184,
+      "correct": 146,
+      "errors": 38,
+      "review": 16,
+      "coverage": 0.92,
+      "error": 0.20652173913043478,
+      "wilson95": [
+        0.1543233426391158,
+        0.2707237120524023
+      ],
+      "presentations": 1408
+    },
+    "cascade_4": {
+      "total": 200,
+      "accepted": 177,
+      "correct": 142,
+      "errors": 35,
+      "review": 23,
+      "coverage": 0.885,
+      "error": 0.1977401129943503,
+      "wilson95": [
+        0.1457565204280103,
+        0.2625649966744843
+      ],
+      "presentations": 1408
+    },
+    "cascade_5": {
+      "total": 200,
+      "accepted": 175,
+      "correct": 141,
+      "errors": 34,
+      "review": 25,
+      "coverage": 0.875,
+      "error": 0.19428571428571428,
+      "wilson95": [
+        0.14249548576927223,
+        0.25920923803709156
+      ],
+      "presentations": 1408
+    },
+    "cascade_6": {
+      "total": 200,
+      "accepted": 172,
+      "correct": 140,
+      "errors": 32,
+      "review": 28,
+      "coverage": 0.86,
+      "error": 0.18604651162790697,
+      "wilson95": [
+        0.13498046015618598,
+        0.2508299128678015
+      ],
+      "presentations": 1408
+    },
+    "cascade_7": {
+      "total": 200,
+      "accepted": 165,
+      "correct": 135,
+      "errors": 30,
+      "review": 35,
+      "coverage": 0.825,
+      "error": 0.18181818181818182,
+      "wilson95": [
+        0.1304316329841434,
+        0.2476831929988063
+      ],
+      "presentations": 1408
+    },
+    "cascade_8": {
+      "total": 200,
+      "accepted": 165,
+      "correct": 135,
+      "errors": 30,
+      "review": 35,
+      "coverage": 0.825,
+      "error": 0.18181818181818182,
+      "wilson95": [
+        0.1304316329841434,
+        0.2476831929988063
+      ],
+      "presentations": 1408
+    },
+    "cascade_9": {
+      "total": 200,
+      "accepted": 161,
+      "correct": 132,
+      "errors": 29,
+      "review": 39,
+      "coverage": 0.805,
+      "error": 0.18012422360248448,
+      "wilson95": [
+        0.12844244299682478,
+        0.2467147490294968
+      ],
+      "presentations": 1408
+    },
+    "cascade_10": {
+      "total": 200,
+      "accepted": 160,
+      "correct": 132,
+      "errors": 28,
+      "review": 40,
+      "coverage": 0.8,
+      "error": 0.175,
+      "wilson95": [
+        0.12394200193945988,
+        0.24129802492201852
+      ],
+      "presentations": 1408
+    },
+    "cascade_11": {
+      "total": 200,
+      "accepted": 160,
+      "correct": 132,
+      "errors": 28,
+      "review": 40,
+      "coverage": 0.8,
+      "error": 0.175,
+      "wilson95": [
+        0.12394200193945988,
+        0.24129802492201852
+      ],
+      "presentations": 1408
+    },
+    "cascade_12": {
+      "total": 200,
+      "accepted": 158,
+      "correct": 131,
+      "errors": 27,
+      "review": 42,
+      "coverage": 0.79,
+      "error": 0.17088607594936708,
+      "wilson95": [
+        0.12018271008852661,
+        0.23721309715501349
+      ],
+      "presentations": 1408
+    }
+  },
+  "unanimous_both_orders": {
+    "n": 18,
+    "disagree_with_people": [
+      63
+    ]
+  },
+  "against_ultra_first": {
+    "majority_one_order": {
+      "common": 200,
+      "instructions": 196,
+      "only_panel": 10,
+      "only_ultra": 19,
+      "agreement_delta": -0.045,
+      "cluster_interval": [
+        -0.09950248756218906,
+        0.009900990099009901
+      ],
+      "mcnemar_raw": 0.13604594767093658
+    },
+    "stacked_oof": {
+      "common": 200,
+      "instructions": 196,
+      "only_panel": 7,
+      "only_ultra": 14,
+      "agreement_delta": -0.035,
+      "cluster_interval": [
+        -0.08,
+        0.005076142131979695
+      ],
+      "mcnemar_raw": 0.18924713134765625
+    },
+    "cascade_3": {
+      "common": 184,
+      "instructions": 180,
+      "only_panel": 7,
+      "only_ultra": 3,
+      "agreement_delta": 0.021739130434782608,
+      "cluster_interval": [
+        -0.01092896174863388,
+        0.054644808743169404
+      ],
+      "mcnemar_raw": 0.34375
+    }
+  },
+  "position_controls": {
+    "swapped": 97,
+    "source_first": {
+      "total": 200,
+      "accepted": 200,
+      "correct": 105,
+      "errors": 95,
+      "review": 0,
+      "coverage": 1.0,
+      "error": 0.475,
+      "wilson95": [
+        0.4069162264657108,
+        0.5440260398531525
+      ],
+      "presentations": 0
+    },
+    "presented_first": {
+      "total": 200,
+      "accepted": 200,
+      "correct": 96,
+      "errors": 104,
+      "review": 0,
+      "coverage": 1.0,
+      "error": 0.52,
+      "wilson95": [
+        0.4510378507281424,
+        0.588208336216767
+      ],
+      "presentations": 0
+    }
+  },
+  "qwen_main": {
+    "direct_stable": {
+      "total": 200,
+      "accepted": 134,
+      "correct": 103,
+      "errors": 31,
+      "review": 66,
+      "coverage": 0.67,
+      "error": 0.23134328358208955,
+      "wilson95": [
+        0.16803657690696439,
+        0.309624203702892
+      ],
+      "presentations": 400
+    },
+    "rubric_stable": {
+      "total": 200,
+      "accepted": 83,
+      "correct": 67,
+      "errors": 16,
+      "review": 117,
+      "coverage": 0.415,
+      "error": 0.1927710843373494,
+      "wilson95": [
+        0.12228902945885581,
+        0.2904338716464535
+      ],
+      "presentations": 400
+    },
+    "all_four": {
+      "total": 200,
+      "accepted": 80,
+      "correct": 64,
+      "errors": 16,
+      "review": 120,
+      "coverage": 0.4,
+      "error": 0.2,
+      "wilson95": [
+        0.12702844043960787,
+        0.30046243728170835
+      ],
+      "presentations": 800
+    },
+    "at_least_three": {
+      "total": 200,
+      "accepted": 135,
+      "correct": 105,
+      "errors": 30,
+      "review": 65,
+      "coverage": 0.675,
+      "error": 0.2222222222222222,
+      "wilson95": [
+        0.16032915622201888,
+        0.2994863726766061
+      ],
+      "presentations": 800
+    },
+    "direct_then_rubric": {
+      "total": 200,
+      "accepted": 136,
+      "correct": 105,
+      "errors": 31,
+      "review": 64,
+      "coverage": 0.68,
+      "error": 0.22794117647058823,
+      "wilson95": [
+        0.1654850456961226,
+        0.30534427327656194
+      ],
+      "presentations": 532
+    }
+  },
+  "qwen_other_questions": {
+    "direct_stable": {
+      "total": 273,
+      "accepted": 177,
+      "correct": 120,
+      "errors": 57,
+      "review": 96,
+      "coverage": 0.6483516483516484,
+      "error": 0.3220338983050847,
+      "wilson95": [
+        0.2576083717102624,
+        0.39402018508840264
+      ],
+      "presentations": 546
+    },
+    "rubric_stable": {
+      "total": 273,
+      "accepted": 120,
+      "correct": 91,
+      "errors": 29,
+      "review": 153,
+      "coverage": 0.43956043956043955,
+      "error": 0.24166666666666667,
+      "wilson95": [
+        0.1738584121753525,
+        0.325501490474311
+      ],
+      "presentations": 546
+    },
+    "all_four": {
+      "total": 273,
+      "accepted": 107,
+      "correct": 80,
+      "errors": 27,
+      "review": 166,
+      "coverage": 0.39194139194139194,
+      "error": 0.2523364485981308,
+      "wilson95": [
+        0.17960432348612343,
+        0.34223524300914465
+      ],
+      "presentations": 1092
+    },
+    "at_least_three": {
+      "total": 273,
+      "accepted": 188,
+      "correct": 130,
+      "errors": 58,
+      "review": 85,
+      "coverage": 0.6886446886446886,
+      "error": 0.30851063829787234,
+      "wilson95": [
+        0.2468737748215643,
+        0.3778163185367475
+      ],
+      "presentations": 1092
+    },
+    "direct_then_rubric": {
+      "total": 273,
+      "accepted": 189,
+      "correct": 130,
+      "errors": 59,
+      "review": 84,
+      "coverage": 0.6923076923076923,
+      "error": 0.31216931216931215,
+      "wilson95": [
+        0.25040310505901764,
+        0.3814188048446173
+      ],
+      "presentations": 738
+    }
+  }
+}
