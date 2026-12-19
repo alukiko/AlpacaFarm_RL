@@ -145,7 +145,7 @@ def check_slides(path: Path) -> None:
             for name in slides.namelist()
             if re.fullmatch(r"ppt/slides/slide\d+.xml", name)
         ]
-        if slides.testzip() or len(pages) != 11:
+        if slides.testzip() or len(pages) != 12:
             raise ValueError("Invalid P6 file or slide count")
         for i in range(1, len(pages) + 1):
             page = text_of(f"ppt/slides/slide{i}.xml")
@@ -163,8 +163,15 @@ def check_slides(path: Path) -> None:
             links = slides.read(f"ppt/slides/_rels/slide{i}.xml.rels").decode("utf-8")
             if "huggingface.co/datasets/tatsu-lab/alpaca_eval" not in links:
                 raise ValueError(f"Missing dataset link on slide {i}")
-            if i in (3, 4, 6, 7, 8, 9) and "doi.org/10." not in links:
+            if i in (3, 4, 6, 7, 9, 10) and "doi.org/10." not in links:
                 raise ValueError(f"Missing paper link on slide {i}")
+            if i in (7, 8) and "docs/judge_comparison.md" not in links:
+                raise ValueError(f"Missing judge comparison link on slide {i}")
+            if i in (6, 8):
+                xml = ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml"))
+                rows = xml.findall(".//{*}tbl/{*}tr")
+                if len(rows) != 8 or any(len(row.findall("{*}tc")) != 6 for row in rows):
+                    raise ValueError(f"Missing comparison table on slide {i}")
         if "ИСУ" not in page or len(set(re.findall(r"\b\d{6}\b", page))) != 3:
             raise ValueError("Check the three student IDs on the final slide")
 
