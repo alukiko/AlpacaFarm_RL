@@ -409,9 +409,6 @@ def main():
         "contrasts.csv",
         [{"contrast": name, **stats} for name, stats in comparisons.items()],
     )
-    from trials_report import render
-
-    (OUTPUT / "report.html").write_text(render(result), encoding="utf-8")
     calls = sum(c["calls"] for c in result["conditions"]) + (
         result["confirmation"] or {}
     ).get("calls", 0)
@@ -419,7 +416,7 @@ def main():
         len(result["conditions"]),
         "conditions,",
         calls,
-        "real model calls. Output:",
+        "saved presentations. Output:",
         OUTPUT,
     )
 

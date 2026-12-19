@@ -4,10 +4,9 @@ import csv
 import json
 from math import comb
 
-from analyze_trials import LABELS, load_run
-from analyze_ultra import NAMES, holm, read_runs
+from analyze_panel import NAMES, holm, read_runs
 from run_local_judge import MODEL, MODEL_ID, OPTIONS
-from run_trials import DEST, ROOT, parse_choice, sample
+from run_trials import ROOT, parse_choice, sample
 from alpacafarm_rl.analysis import length_choice, wilson_interval
 from alpacafarm_rl.trial_stats import discordance
 
@@ -61,11 +60,7 @@ def load_choices(pairs):
         if parse_choice(row["response_raw"]) != row["choice_presented"]:
             raise ValueError("CPU choice differs from the original output")
     runs, _ = read_runs(pairs)
-    del runs["vote"]  # A derived vote is not a fourteenth model.
     panel = {NAMES[key]: first_choices(rows, pairs) for key, rows in runs.items()}
-    for key in ("q4", "vl2", "vl4", "llava"):
-        rows = load_run(DEST / f"{key}_direct_0.jsonl", pairs)
-        panel[LABELS[key]] = first_choices(rows, pairs)
     if len(panel) != PANEL:
         raise ValueError("Unexpected family of judges")
     return {PILOT: first_choices(original, pairs), **panel}
@@ -131,17 +126,16 @@ def csv_rows(path):
 
 def check_published(rows):
     """Reconcile valid counts and matches with all three stages' published tables."""
-    original = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
+    original = json.loads((RESULTS / "pilot_controls" / "summary.json").read_text(encoding="utf-8"))
     cpu = original["local_judge"]["judge"]
     expected = [(PILOT, cpu["n"], cpu["n"] - cpu["errors"])]
     for row in csv_rows("judge_trials/metrics.csv"):
         if row["sample"] == "full" and row["condition"].endswith("_direct_0"):
             expected.append((row["model"], int(row["valid"]), int(row["matches"])))
     for row in csv_rows("ultra_panel/judges.csv"):
-        if row["model"] != "GPT 3/5":
-            expected.append(
-                (row["model"], int(row["base_eligible"]), int(row["base_matches"]))
-            )
+        expected.append(
+            (row["model"], int(row["base_eligible"]), int(row["base_matches"]))
+        )
     actual = {r["model"]: (r["valid"], r["valid"] - r["errors"]) for r in rows}
     if set(actual) != {name for name, _, _ in expected}:
         raise ValueError("Published and reconstructed panels differ")

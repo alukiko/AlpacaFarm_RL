@@ -17,7 +17,7 @@ the pair-overlap audit that ruled out a direct judge comparison. It is not used
 to claim GPT-4 accuracy on these human-labeled pairs. The generated results
 are in [`../results/`](../results/).
 
-## Saved judgments as of 19 December 2026
+## Saved judgments
 
 Each presentation of an answer pair counts once, including repeats and reversed
 orders. The totals count neither unique questions nor API requests. Each GPT
@@ -26,12 +26,18 @@ do not add to the counts.
 
 | Experiment | Log files | Pair presentations | Valid choices | Analysis |
 |---|---:|---:|---:|---|
-| [First Qwen3 CPU experiment](generated/) | 3 | 300 | 300 | [Pilot](../docs/results_overview.md) |
+| [First Qwen3 CPU experiment](generated/) | 3 | 300 | 300 | [CPU control](../results/pilot_controls/) |
 | [Seven judges, 16 settings and 273 new questions](judge_trials/) | 18 | 7,992 | 7,990 | [Trials](../docs/judge_trials.md) |
-| [Five seeds and a control repeat](seed_panel/) | 48 | 4,800 | 4,800 | [Seed comparison](../docs/seed_panel.md) |
-| [GigaChat-3-Ultra](ultra_panel/) | 1 | 600 | 600 | [Expanded panel](../docs/ultra_gpt.md) |
+| [Five seeds and a control repeat](seed_panel/) | 48 | 4,800 | 4,800 | [Seed comparison](../results/judge_panel/seed_overview.csv) |
+| [GigaChat-3-Ultra](ultra_panel/) | 1 | 600 | 600 | [All judges](../results/ultra_panel/judges.csv) |
 | [Five GPT versions](gpt_panel/) | 15 | 3,000 | 2,999 | [Individual decisions](../results/ultra_panel/decisions.csv) |
 | **Total** | **85** | **16,692** | **16,689** | [All 13 judges](../docs/judge_comparison.md) |
+
+The [main comparison](../docs/judge_comparison.md) uses 6,750 presentations
+from 23 of these logs. The other logs cover the separate CPU control, alternative
+instructions and temperatures, the 273 new questions and the seed study.
+The directory name `ultra_panel` is retained for existing links. Its
+[decisions table](../results/ultra_panel/decisions.csv) covers all 13 judges.
 
 Two missing choices belong to GigaChat-3-Lightning in different settings and
 one to GPT-6 Luna. The [voting analysis](../docs/committee.md) combines saved

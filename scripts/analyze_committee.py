@@ -6,16 +6,16 @@ import random
 from collections import Counter, defaultdict
 from statistics import quantiles
 
-from analyze_trials import LABELS, by_pair, load_run
-from analyze_ultra import GPT, NAMES, read_runs
+from analyze_panel import NAMES, read_runs
+from analyze_trials import by_pair, load_run
+from blind_packets import JUDGES
 from run_trials import CONFIRM, DEST, GIGA, MODELS, ROOT, sample
 from alpacafarm_rl.analysis import wilson_interval
 from alpacafarm_rl.panel import cascade, choice, cross_fit, fold_id, vote
 from alpacafarm_rl.trial_stats import summarize, discordance
 
 OUT = ROOT / "results" / "committee"
-KEYS = ["ultra", *GIGA, *MODELS, *GPT]
-MODELS_BY_KEY = NAMES | LABELS
+KEYS = ["ultra", *GIGA, *MODELS, *JUDGES]
 
 
 def index(rows, pairs):
@@ -115,8 +115,6 @@ def best_single(initial, labels, folds):
 
 def panel(pairs):
     runs, _ = read_runs(pairs)
-    for k in MODELS:
-        runs[k] = load_run(DEST / f"{k}_direct_0.jsonl", pairs)
     data = [index(runs[k], pairs) for k in KEYS]
     votes, initial, folds, labels = [], [], [], []
     for p in pairs:
@@ -172,7 +170,7 @@ def panel(pairs):
         )
     all_agree = [i for i, v in enumerate(votes) if abs(sum(v)) == m]
     return {
-        "models": {k: MODELS_BY_KEY[k] for k in KEYS},
+        "models": {k: NAMES[k] for k in KEYS},
         "fold_sizes": dict(sorted(Counter(folds).items())),
         "leaders": {f: KEYS[j] for f, j in leaders.items()},
         "oof_weights": {f: [round(w, 9) for w in ws] for f, ws in weights.items()},

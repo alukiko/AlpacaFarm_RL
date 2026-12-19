@@ -13,19 +13,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import ZipFile
 
+from run_analysis import run_all
+
 ROOT = Path(__file__).resolve().parents[1]
-# This list deliberately excludes collectors, which might contact live models.
-ANALYSES = (
-    "run_analysis.py",
-    "analyze_trials.py",
-    "analyze_gpt_panel.py",
-    "analyze_seed_panel.py",
-    "analyze_ultra.py",
-    "audit_pilot_data.py",
-    "audit_judge_metrics.py",
-    "analyze_committee.py",
-    "committee_demo.py",
-)
 EXPECTED_ROWS = {
     "pair_metrics.csv": 648,
     "judge_overlap_audit.csv": 648,
@@ -53,7 +43,7 @@ def stage_inputs(work: Path) -> None:
 
 
 def check_pilot(work: Path) -> None:
-    results = work / "results"
+    results = work / "results" / "pilot_controls"
     summary = json.loads((results / "summary.json").read_text(encoding="utf-8"))
     for source in summary["source_data"].values():
         path = work / source["path"]
@@ -89,6 +79,43 @@ def check_pilot(work: Path) -> None:
         raise ValueError("Expected 200 valid decisions in the CPU pilot")
     if judge["order_swap"]["n"] != 50 or judge["same_order_repeat"]["n"] != 50:
         raise ValueError("Expected 50 pairs for both CPU pilot controls")
+
+
+def check_report_tables(work: Path) -> None:
+    """Catch missing judges and stale numbers in the published Markdown tables."""
+    with (work / "results/ultra_panel/judges.csv").open(encoding="utf-8-sig") as f:
+        judges = list(csv.DictReader(f))
+    if len(judges) != 13 or len({r["model"] for r in judges}) != 13:
+        raise ValueError("Expected 13 distinct judges in the main comparison")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    criteria = (ROOT / "docs/pilot_judges.md").read_text(encoding="utf-8")
+    comparison = (ROOT / "docs/judge_comparison.md").read_text(encoding="utf-8")
+    for row in judges:
+        model = row["model"]
+        if model.startswith("gpt-"):
+            _, version, family = model.split("-")
+            model = f"GPT-{version} {family.title()}"
+        n = int(row["base_eligible"])
+        errors = n - int(row["base_matches"])
+        prefix = f"| {model} | {errors}/{n}"
+        if prefix + " |" not in readme or prefix + " (" not in criteria:
+            raise ValueError(f"Check first-presentation errors for {model}")
+        full = (
+            f"| {model} | {row['base_matches']}/{n} | "
+            f"{row['swap_matches']}/{row['swap_valid']} | "
+            f"{row['repeat_matches']}/{row['repeat_valid']} | "
+            f"{row['repeat_changes']}/{row['repeat_n']} | "
+            f"{row['swap_changes']}/{row['both_orders_n']} | "
+            f"{row['first_twice']} + {row['second_twice']} | "
+            f"{row['stable_matches']}/{row['stable_n']} |"
+        )
+        common = (
+            f"| {model} | {row['unanimous_matches']}/{row['unanimous_n']} | "
+            f"{row['majority_3_1_matches']}/{row['majority_3_1_n']} | "
+            f"{row['first50_repeat_changes']}/50 | {row['first50_swap_changes']}/50 |"
+        )
+        if full not in comparison or common not in comparison:
+            raise ValueError(f"Check both comparison tables for {model}")
 
 
 def comparable_result(path: Path) -> bytes:
@@ -186,15 +213,9 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="k06-") as directory:
         work = Path(directory)
         stage_inputs(work)
-        for script in ANALYSES:
-            print(f"Rebuilding with {script}", flush=True)
-            subprocess.run(
-                [*python, f"scripts/{script}"],
-                cwd=work,
-                check=True,
-                stdout=subprocess.DEVNULL,
-            )
+        run_all(work)
         check_pilot(work)
+        check_report_tables(work)
         count = compare_results(work)
         subprocess.run(
             [*python, "-m", "unittest", "discover", "-s", "tests"], cwd=work, check=True

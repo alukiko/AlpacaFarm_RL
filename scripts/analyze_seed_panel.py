@@ -1,18 +1,27 @@
 """Separate order sensitivity and seed sensitivity without treating seeds as independent tasks."""
 
+import csv
 import hashlib
 import json
 from itertools import combinations, product
 from statistics import mean
 
-from analyze_gpt_panel import OUT, write_csv
 from analyze_trials import LABELS, by_pair, load_run
 from run_seed_panel import CONTROL_SEED, DEST, MODELS, SEEDS, SIZE, STRATEGIES, TEMPS
 from run_trials import DEST as ARCHIVE, MODELS as TAGS, ROOT, presented, sample
 from alpacafarm_rl.data import sha256_file
 from alpacafarm_rl.trial_stats import bootstrap_interval, summarize
 
+OUT = ROOT / "results/judge_panel"
 ORDERS = ("base", "swap")
+
+
+def write_csv(name, rows):
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / name).open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def read_run(path, pairs, model, method, temp, seed):
