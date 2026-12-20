@@ -178,6 +178,11 @@ def check_slides(path: Path) -> None:
         student_ids = set(re.findall(r"\b\d{6}\b", cover))
         if "Команда № 6" not in cover or "ИСУ" not in cover or len(student_ids) != 3:
             raise ValueError("Check team number and student IDs on the cover")
+        sections = [
+            "1. Введение", "1. Введение", "2. Методология и обзор подходов",
+            "3. Реализация", *["4. Результаты и анализ"] * 7,
+            "5. Заключение и выводы",
+        ]
         for i in range(1, len(pages) + 1):
             page = text_of(f"ppt/slides/slide{i}.xml")
             notes = text_of(f"ppt/notesSlides/notesSlide{i}.xml")
@@ -189,11 +194,22 @@ def check_slides(path: Path) -> None:
                 raise ValueError(f"Missing content or speaker notes on slide {i}")
             if i == 1:
                 continue
+            if sections[i - 2] not in page:
+                raise ValueError(f"Missing section marker on slide {i}")
             links = slides.read(f"ppt/slides/_rels/slide{i}.xml.rels").decode("utf-8")
             if "huggingface.co/datasets/tatsu-lab/alpaca_eval" not in links:
                 raise ValueError(f"Missing dataset link on slide {i}")
-            if i == 2 and "Какие эксперименты мы провели" not in page:
-                raise ValueError("Expected the experiment overview after the cover")
+            if i == 2 and not re.search(
+                r"Постановка задачи.*Цель.*Актуальность.*Используемые данные", page
+            ):
+                raise ValueError("Expected the ordered introduction after the cover")
+            if i == 3 and "Какие эксперименты мы провели" not in page:
+                raise ValueError("Expected the experiment overview after the introduction")
+            if i == 4 and not all(term in page for term in (
+                "Shi et al. (2025)", "MTBench", "DevBench", "Адаптация К06",
+                "AlpacaFarm", "большинством людей", "валидным оценкам",
+            )):
+                raise ValueError("Expected a concrete literature comparison on slide 4")
             if i in (4, 5, 6, 8, 9, 10, 11) and "doi.org/10." not in links:
                 raise ValueError(f"Missing paper link on slide {i}")
             if i in (7, 8) and "docs/judge_comparison.md" not in links:
@@ -227,6 +243,8 @@ def check_slides(path: Path) -> None:
                                          rates[model, method, "1.2"]])
                 if rows != expected or "results/judge_panel/seed_overview.csv" not in links:
                     raise ValueError(f"Check temperature comparison and source on slide {i}")
+        if not all(term in page for term in ("Итоги", "Ограничения", "Практическое применение")):
+            raise ValueError("Expected findings, limitations and practical use on the final slide")
         if "ИСУ" not in page or set(re.findall(r"\b\d{6}\b", page)) != student_ids:
             raise ValueError("Student IDs on the cover and final slide must match")
 
