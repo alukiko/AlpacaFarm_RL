@@ -197,8 +197,11 @@ def check_slides(path: Path) -> None:
             if sections[i - 2] not in page:
                 raise ValueError(f"Missing section marker on slide {i}")
             links = slides.read(f"ppt/slides/_rels/slide{i}.xml.rels").decode("utf-8")
-            if "huggingface.co/datasets/tatsu-lab/alpaca_eval" not in links:
-                raise ValueError(f"Missing dataset link on slide {i}")
+            dataset = "huggingface.co/datasets/tatsu-lab/alpaca_eval"
+            if dataset in links or "Датасет AlpacaFarm" in page:
+                raise ValueError(f"Repeated dataset footer on slide {i}")
+            if i == 2 and dataset not in notes:
+                raise ValueError("Missing dataset source in the introduction notes")
             if i == 2 and not re.search(
                 r"Постановка задачи.*Цель.*Актуальность.*Используемые данные", page
             ):
@@ -206,10 +209,15 @@ def check_slides(path: Path) -> None:
             if i == 3 and "Какие эксперименты мы провели" not in page:
                 raise ValueError("Expected the experiment overview after the introduction")
             if i == 4 and not all(term in page for term in (
-                "Shi et al. (2025)", "MTBench", "DevBench", "Адаптация К06",
-                "AlpacaFarm", "большинством людей", "валидным оценкам",
+                "Shi et al. (2025)", "MTBench", "DevBench", "Наш эксперимент",
+                "AlpacaFarm", "большинством людей", "Число совпадений с большинством",
+                "Число оценок без пропусков", "× 100%",
             )):
                 raise ValueError("Expected a concrete literature comparison on slide 4")
+            if i == 5 and not all(term in page for term in (
+                "Отбор пар", "Показ ответов", "Разбор ответа", "Подсчёт метрик",
+            )):
+                raise ValueError("Missing experimental stages on slide 5")
             if i in (4, 5, 6, 8, 9, 10, 11) and "doi.org/10." not in links:
                 raise ValueError(f"Missing paper link on slide {i}")
             if i in (7, 8) and "docs/judge_comparison.md" not in links:
