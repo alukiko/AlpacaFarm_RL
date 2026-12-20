@@ -172,7 +172,7 @@ def check_slides(path: Path) -> None:
             for name in slides.namelist()
             if re.fullmatch(r"ppt/slides/slide\d+.xml", name)
         ]
-        if slides.testzip() or len(pages) != 12:
+        if slides.testzip() or len(pages) != 13:
             raise ValueError("Invalid P6 file or slide count")
         cover = text_of("ppt/slides/slide1.xml")
         student_ids = set(re.findall(r"\b\d{6}\b", cover))
@@ -192,18 +192,20 @@ def check_slides(path: Path) -> None:
             links = slides.read(f"ppt/slides/_rels/slide{i}.xml.rels").decode("utf-8")
             if "huggingface.co/datasets/tatsu-lab/alpaca_eval" not in links:
                 raise ValueError(f"Missing dataset link on slide {i}")
-            if i in (3, 4, 5, 7, 8, 9, 10) and "doi.org/10." not in links:
+            if i == 2 and "Какие эксперименты мы провели" not in page:
+                raise ValueError("Expected the experiment overview after the cover")
+            if i in (4, 5, 6, 8, 9, 10, 11) and "doi.org/10." not in links:
                 raise ValueError(f"Missing paper link on slide {i}")
-            if i in (6, 7) and "docs/judge_comparison.md" not in links:
+            if i in (7, 8) and "docs/judge_comparison.md" not in links:
                 raise ValueError(f"Missing judge comparison link on slide {i}")
-            if i == 5 and "Правило длины" not in page:
+            if i == 6 and "Правило длины" not in page:
                 raise ValueError("Expected the length baseline alongside the judges")
-            if i in (5, 6):
+            if i in (6, 7):
                 xml = ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml"))
                 rows = xml.findall(".//{*}tbl/{*}tr")
                 if len(rows) != 8 or any(len(row.findall("{*}tc")) != 6 for row in rows):
                     raise ValueError(f"Missing comparison table on slide {i}")
-            if i == 9:
+            if i == 10:
                 xml = ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml"))
                 rows = [
                     ["".join(node.text or "" for node in cell.findall(".//{*}t"))
@@ -224,7 +226,7 @@ def check_slides(path: Path) -> None:
                         expected.append([model, label, rates[model, method, "0.7"],
                                          rates[model, method, "1.2"]])
                 if rows != expected or "results/judge_panel/seed_overview.csv" not in links:
-                    raise ValueError("Check temperature comparison and source on slide 9")
+                    raise ValueError(f"Check temperature comparison and source on slide {i}")
         if "ИСУ" not in page or set(re.findall(r"\b\d{6}\b", page)) != student_ids:
             raise ValueError("Student IDs on the cover and final slide must match")
 
