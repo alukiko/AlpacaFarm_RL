@@ -1,0 +1,295 @@
+﻿model,label,strategy,metric,n_per_temp,count_07,count_12,pct_07,pct_12,delta_pp,low95,high95
+sber/gigachat-4,GigaChat 4,both,agreement,1000,766,770,76.6,77.0,0.4,-1.6,2.346939
+sber/gigachat-4,GigaChat 4,both,order_change,500,106,100,21.2,20.0,-1.2,-5.0,2.244898
+sber/gigachat-4,GigaChat 4,both,seed_change,2000,226,248,11.3,12.4,1.1,-1.5,3.8
+sber/gigachat-4,GigaChat 4,both,first,1000,520,520,52.0,52.0,0.0,-2.256029,2.4
+sber/gigachat-4,GigaChat 4,both,longer,1000,560,560,56.0,56.0,0.0,0.0,0.0
+sber/gigachat-4,GigaChat 4,both,agreement_4_0,360,285,285,79.166667,79.166667,0.0,-3.5,3.333333
+sber/gigachat-4,GigaChat 4,both,agreement_3_1,640,481,485,75.15625,75.78125,0.625,-1.833333,3.0
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,both,agreement,996,807,784,81.024096,78.714859,-2.309237,-4.489796,-0.301205
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,both,order_change,498,123,132,24.698795,26.506024,1.807229,-2.008032,6.024096
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,both,seed_change,1984,132,234,6.653226,11.794355,5.141129,2.653061,7.755102
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,both,first,996,417,420,41.86747,42.168675,0.301205,-1.836735,2.346939
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,both,longer,996,560,560,56.2249,56.2249,0.0,0.0,0.0
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,both,agreement_4_0,360,302,292,83.888889,81.111111,-2.777778,-7.222222,0.75
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,both,agreement_3_1,636,505,492,79.402516,77.358491,-2.044025,-4.464561,0.324782
+openai/gpt-4o-mini,GPT-4o mini,both,agreement,1000,773,766,77.3,76.6,-0.7,-2.156863,0.612245
+openai/gpt-4o-mini,GPT-4o mini,both,order_change,500,163,166,32.6,33.2,0.6,-1.632653,2.857143
+openai/gpt-4o-mini,GPT-4o mini,both,seed_change,2000,130,206,6.5,10.3,3.8,2.040816,5.784314
+openai/gpt-4o-mini,GPT-4o mini,both,first,1000,459,460,45.9,46.0,0.1,-1.078431,1.326531
+openai/gpt-4o-mini,GPT-4o mini,both,longer,1000,560,560,56.0,56.0,0.0,0.0,0.0
+openai/gpt-4o-mini,GPT-4o mini,both,agreement_4_0,360,306,298,85.0,82.777778,-2.222222,-5.278186,0.217638
+openai/gpt-4o-mini,GPT-4o mini,both,agreement_3_1,640,467,468,72.96875,73.125,0.15625,-1.129032,1.486486
+openai/gpt-4.1-mini,GPT-4.1 mini,both,agreement,992,804,809,81.048387,81.552419,0.504032,-0.297649,1.331967
+openai/gpt-4.1-mini,GPT-4.1 mini,both,order_change,496,96,93,19.354839,18.75,-0.604839,-2.845528,1.428571
+openai/gpt-4.1-mini,GPT-4.1 mini,both,seed_change,1968,36,67,1.829268,3.404472,1.575203,0.411523,2.947154
+openai/gpt-4.1-mini,GPT-4.1 mini,both,first,992,478,479,48.185484,48.28629,0.100806,-1.108983,1.556017
+openai/gpt-4.1-mini,GPT-4.1 mini,both,longer,992,556,556,56.048387,56.048387,0.0,0.0,0.0
+openai/gpt-4.1-mini,GPT-4.1 mini,both,agreement_4_0,360,300,303,83.333333,84.166667,0.833333,0.0,2.222222
+openai/gpt-4.1-mini,GPT-4.1 mini,both,agreement_3_1,632,504,506,79.746835,80.063291,0.316456,-0.762195,1.41129
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,both,agreement,1000,757,753,75.7,75.3,-0.4,-1.530612,0.686275
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,both,order_change,500,135,145,27.0,29.0,2.0,-0.2,4.230769
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,both,seed_change,2000,46,66,2.3,3.3,1.0,-0.408163,2.358491
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,both,first,1000,467,457,46.7,45.7,-1.0,-2.115385,0.1
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,both,longer,1000,560,560,56.0,56.0,0.0,0.0,0.0
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,both,agreement_4_0,360,305,308,84.722222,85.555556,0.833333,-1.111111,2.857143
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,both,agreement_3_1,640,452,445,70.625,69.53125,-1.09375,-2.5,0.16129
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,both,agreement,1000,799,780,79.9,78.0,-1.9,-3.431373,-0.588235
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,both,order_change,500,127,150,25.4,30.0,4.6,2.040816,7.55102
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,both,seed_change,2000,104,154,5.2,7.7,2.5,0.612245,4.897959
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,both,first,1000,539,546,53.9,54.6,0.7,-0.480769,1.9
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,both,longer,1000,560,560,56.0,56.0,0.0,0.0,0.0
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,both,agreement_4_0,360,320,304,88.888889,84.444444,-4.444444,-7.8125,-1.75
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,both,agreement_3_1,640,479,476,74.84375,74.375,-0.46875,-1.851852,0.714286
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,both,agreement,960,643,636,66.979167,66.25,-0.729167,-3.326191,1.992126
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,both,order_change,480,199,232,41.458333,48.333333,6.875,2.409639,11.297071
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,both,seed_change,1840,246,383,13.369565,20.815217,7.445652,4.594017,10.281471
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,both,first,960,361,382,37.604167,39.791667,2.1875,-0.209205,4.743177
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,both,longer,960,548,548,57.083333,57.083333,0.0,0.0,0.0
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,both,agreement_4_0,348,261,251,75.0,72.126437,-2.873563,-6.818182,1.834947
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,both,agreement_3_1,612,382,385,62.418301,62.908497,0.490196,-2.707161,3.832117
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,both,agreement,980,764,754,77.959184,76.938776,-1.020408,-2.075472,0.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,both,order_change,490,126,128,25.714286,26.122449,0.408163,-1.73913,2.54902
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,both,seed_change,1960,48,92,2.44898,4.693878,2.244898,0.833333,3.77551
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,both,first,980,526,526,53.673469,53.673469,0.0,-1.2,1.22449
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,both,longer,980,540,540,55.102041,55.102041,0.0,0.0,0.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,both,agreement_4_0,360,304,299,84.444444,83.055556,-1.388889,-3.4375,0.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,both,agreement_3_1,620,460,455,74.193548,73.387097,-0.806452,-2.258431,0.46875
+google/gemma-3-4b-it,Gemma 3 4B,both,agreement,1000,680,680,68.0,68.0,0.0,-1.122449,1.122449
+google/gemma-3-4b-it,Gemma 3 4B,both,order_change,500,248,254,49.6,50.8,1.2,-1.020408,3.4
+google/gemma-3-4b-it,Gemma 3 4B,both,seed_change,2000,52,108,2.6,5.4,2.8,1.428571,4.3
+google/gemma-3-4b-it,Gemma 3 4B,both,first,1000,514,518,51.4,51.8,0.4,-0.7,1.530612
+google/gemma-3-4b-it,Gemma 3 4B,both,longer,1000,560,560,56.0,56.0,0.0,0.0,0.0
+google/gemma-3-4b-it,Gemma 3 4B,both,agreement_4_0,360,268,272,74.444444,75.555556,1.111111,-1.0,3.409091
+google/gemma-3-4b-it,Gemma 3 4B,both,agreement_3_1,640,412,408,64.375,63.75,-0.625,-1.911765,0.483871
+google/gemma-3-12b-it,Gemma 3 12B,both,agreement,1000,728,728,72.8,72.8,0.0,-0.714286,0.714286
+google/gemma-3-12b-it,Gemma 3 12B,both,order_change,500,140,142,28.0,28.4,0.4,-1.020408,1.836735
+google/gemma-3-12b-it,Gemma 3 12B,both,seed_change,2000,20,40,1.0,2.0,1.0,-0.1,2.116071
+google/gemma-3-12b-it,Gemma 3 12B,both,first,1000,458,454,45.8,45.4,-0.4,-1.177059,0.3
+google/gemma-3-12b-it,Gemma 3 12B,both,longer,1000,560,560,56.0,56.0,0.0,0.0,0.0
+google/gemma-3-12b-it,Gemma 3 12B,both,agreement_4_0,360,313,315,86.944444,87.5,0.555556,-0.625,2.058824
+google/gemma-3-12b-it,Gemma 3 12B,both,agreement_3_1,640,415,413,64.84375,64.53125,-0.3125,-1.212121,0.5
+mistralai/mistral-nemo,Mistral Nemo,both,agreement,888,573,578,64.527027,65.09009,0.563063,-1.46413,2.511416
+mistralai/mistral-nemo,Mistral Nemo,both,order_change,444,171,190,38.513514,42.792793,4.279279,0.226244,8.564815
+mistralai/mistral-nemo,Mistral Nemo,both,seed_change,1588,207,336,13.035264,21.15869,8.123426,5.562496,10.790964
+mistralai/mistral-nemo,Mistral Nemo,both,first,888,443,450,49.887387,50.675676,0.788288,-1.146885,2.803738
+mistralai/mistral-nemo,Mistral Nemo,both,longer,888,492,492,55.405405,55.405405,0.0,0.0,0.0
+mistralai/mistral-nemo,Mistral Nemo,both,agreement_4_0,320,241,235,75.3125,73.4375,-1.875,-4.444635,0.617284
+mistralai/mistral-nemo,Mistral Nemo,both,agreement_3_1,568,332,343,58.450704,60.387324,1.93662,-0.689655,4.623446
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,both,agreement,988,762,738,77.125506,74.696356,-2.42915,-4.536519,-0.307346
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,both,order_change,494,142,188,28.744939,38.05668,9.311741,5.691057,13.189252
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,both,seed_change,1952,245,382,12.55123,19.569672,7.018443,4.390427,9.91049
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,both,first,988,436,442,44.129555,44.736842,0.607287,-1.337449,2.572016
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,both,longer,988,552,552,55.870445,55.870445,0.0,0.0,0.0
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,both,agreement_4_0,352,296,284,84.090909,80.681818,-3.409091,-5.932203,-1.119196
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,both,agreement_3_1,636,466,454,73.27044,71.383648,-1.886792,-4.881657,1.060768
+microsoft/phi-4,Phi-4,both,agreement,840,653,640,77.738095,76.190476,-1.547619,-3.27117,-0.114117
+microsoft/phi-4,Phi-4,both,order_change,420,101,122,24.047619,29.047619,5.0,2.283105,8.372093
+microsoft/phi-4,Phi-4,both,seed_change,1428,89,140,6.232493,9.803922,3.571429,1.33422,6.152707
+microsoft/phi-4,Phi-4,both,first,840,395,394,47.02381,46.904762,-0.119048,-1.29717,1.130653
+microsoft/phi-4,Phi-4,both,longer,840,460,460,54.761905,54.761905,0.0,0.0,0.0
+microsoft/phi-4,Phi-4,both,agreement_4_0,300,254,247,84.666667,82.333333,-2.333333,-6.731151,1.041667
+microsoft/phi-4,Phi-4,both,agreement_3_1,540,399,393,73.888889,72.777778,-1.111111,-2.480916,0.182515
+macro,Среднее по моделям,both,agreement,,,,75.130882,74.394844,-0.736037,-1.229456,-0.237809
+macro,Среднее по моделям,both,order_change,,,,29.717871,32.3853,2.667429,1.7247,3.625159
+macro,Среднее по моделям,both,seed_change,,,,6.540002,10.180016,3.640014,2.987142,4.260812
+macro,Среднее по моделям,both,first,,,,47.543949,47.825952,0.282003,-0.155217,0.739962
+macro,Среднее по моделям,both,longer,,,,55.88434,55.88434,0.0,0.0,0.0
+macro,Среднее по моделям,both,agreement_4_0,,,,82.300262,80.91634,-1.383922,-1.970075,-0.815805
+macro,Среднее по моделям,both,agreement_3_1,,,,71.091056,70.71999,-0.371066,-1.021678,0.298254
+sber/gigachat-4,GigaChat 4,direct,agreement,500,379,382,75.8,76.4,0.6,-1.632653,2.8
+sber/gigachat-4,GigaChat 4,direct,order_change,250,51,52,20.4,20.8,0.4,-3.773585,4.489796
+sber/gigachat-4,GigaChat 4,direct,seed_change,1000,130,142,13.0,14.2,1.2,-2.745098,5.102041
+sber/gigachat-4,GigaChat 4,direct,first,500,263,266,52.6,53.2,0.6,-2.040816,3.137255
+sber/gigachat-4,GigaChat 4,direct,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+sber/gigachat-4,GigaChat 4,direct,agreement_4_0,180,138,142,76.666667,78.888889,2.222222,-0.588235,5.384615
+sber/gigachat-4,GigaChat 4,direct,agreement_3_1,320,241,240,75.3125,75.0,-0.3125,-3.335526,2.857143
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,direct,agreement,498,406,388,81.526104,77.911647,-3.614458,-6.734694,-0.60241
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,direct,order_change,249,60,64,24.096386,25.702811,1.606426,-4.280156,7.755102
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,direct,seed_change,992,78,124,7.862903,12.5,4.637097,1.22449,7.862903
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,direct,first,498,209,211,41.967871,42.369478,0.401606,-2.610442,3.359684
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,direct,longer,498,280,280,56.2249,56.2249,0.0,0.0,0.0
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,direct,agreement_4_0,180,150,146,83.333333,81.111111,-2.222222,-9.0,3.915217
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,direct,agreement_3_1,318,256,242,80.503145,76.100629,-4.402516,-7.821229,-1.30719
+openai/gpt-4o-mini,GPT-4o mini,direct,agreement,500,393,394,78.6,78.8,0.2,-1.4,1.836735
+openai/gpt-4o-mini,GPT-4o mini,direct,order_change,250,75,72,30.0,28.8,-1.2,-4.8,2.4
+openai/gpt-4o-mini,GPT-4o mini,direct,seed_change,1000,68,96,6.8,9.6,2.8,0.816327,5.098039
+openai/gpt-4o-mini,GPT-4o mini,direct,first,500,235,236,47.0,47.2,0.2,-1.632653,1.960784
+openai/gpt-4o-mini,GPT-4o mini,direct,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+openai/gpt-4o-mini,GPT-4o mini,direct,agreement_4_0,180,156,156,86.666667,86.666667,0.0,-2.222222,2.272727
+openai/gpt-4o-mini,GPT-4o mini,direct,agreement_3_1,320,237,238,74.0625,74.375,0.3125,-1.923077,2.5
+openai/gpt-4.1-mini,GPT-4.1 mini,direct,agreement,496,412,409,83.064516,82.459677,-0.604839,-1.464435,0.204082
+openai/gpt-4.1-mini,GPT-4.1 mini,direct,order_change,248,48,49,19.354839,19.758065,0.403226,-1.239669,2.06633
+openai/gpt-4.1-mini,GPT-4.1 mini,direct,seed_change,984,22,33,2.235772,3.353659,1.117886,-0.104603,2.642276
+openai/gpt-4.1-mini,GPT-4.1 mini,direct,first,496,240,241,48.387097,48.58871,0.201613,-1.020408,1.829268
+openai/gpt-4.1-mini,GPT-4.1 mini,direct,longer,496,278,278,56.048387,56.048387,0.0,0.0,0.0
+openai/gpt-4.1-mini,GPT-4.1 mini,direct,agreement_4_0,180,155,155,86.111111,86.111111,0.0,0.0,0.0
+openai/gpt-4.1-mini,GPT-4.1 mini,direct,agreement_3_1,316,257,254,81.329114,80.379747,-0.949367,-2.380952,0.329057
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,direct,agreement,500,370,369,74.0,73.8,-0.2,-1.8,1.22449
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,direct,order_change,250,72,75,28.8,30.0,1.2,-1.632653,4.4
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,direct,seed_change,1000,24,28,2.4,2.8,0.4,-1.4,2.040816
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,direct,first,500,234,233,46.8,46.6,-0.2,-1.8,1.22449
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,direct,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,direct,agreement_4_0,180,152,153,84.444444,85.0,0.555556,-2.857143,3.913043
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,direct,agreement_3_1,320,218,216,68.125,67.5,-0.625,-2.307692,0.666667
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,direct,agreement,500,395,389,79.0,77.8,-1.2,-2.857143,0.4
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,direct,order_change,250,63,71,25.2,28.4,3.2,0.4,6.415094
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,direct,seed_change,1000,74,92,7.4,9.2,1.8,0.0,4.081633
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,direct,first,500,271,273,54.2,54.6,0.4,-1.0,1.923077
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,direct,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,direct,agreement_4_0,180,158,149,87.777778,82.777778,-5.0,-8.888889,-1.578947
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,direct,agreement_3_1,320,237,240,74.0625,75.0,0.9375,0.0,2.068966
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,direct,agreement,480,317,313,66.041667,65.208333,-0.833333,-4.081633,2.553191
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,direct,order_change,240,105,127,43.75,52.916667,9.166667,3.447539,15.416667
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,direct,seed_change,920,88,170,9.565217,18.478261,8.913043,5.334728,12.660944
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,direct,first,480,167,175,34.791667,36.458333,1.666667,-1.25523,4.852321
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,direct,longer,480,274,274,57.083333,57.083333,0.0,0.0,0.0
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,direct,agreement_4_0,174,129,124,74.137931,71.264368,-2.873563,-7.386364,1.875295
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,direct,agreement_3_1,306,188,189,61.437908,61.764706,0.326797,-4.026846,4.966887
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,direct,agreement,490,374,371,76.326531,75.714286,-0.612245,-2.54902,1.22449
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,direct,order_change,245,58,63,23.673469,25.714286,2.040816,-1.34,6.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,direct,seed_change,980,30,46,3.061224,4.693878,1.632653,-0.416667,3.958333
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,direct,first,490,271,268,55.306122,54.693878,-0.612245,-2.916667,1.458333
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,direct,longer,490,270,270,55.102041,55.102041,0.0,0.0,0.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,direct,agreement_4_0,180,145,141,80.555556,78.333333,-2.222222,-6.428571,0.833333
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,direct,agreement_3_1,310,229,230,73.870968,74.193548,0.322581,-1.785714,2.5
+google/gemma-3-4b-it,Gemma 3 4B,direct,agreement,500,319,320,63.8,64.0,0.2,-1.4,1.509434
+google/gemma-3-4b-it,Gemma 3 4B,direct,order_change,250,119,122,47.6,48.8,1.2,-1.22449,4.230769
+google/gemma-3-4b-it,Gemma 3 4B,direct,seed_change,1000,30,56,3.0,5.6,2.6,0.8,4.8
+google/gemma-3-4b-it,Gemma 3 4B,direct,first,500,205,206,41.0,41.2,0.2,-1.2,1.632653
+google/gemma-3-4b-it,Gemma 3 4B,direct,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+google/gemma-3-4b-it,Gemma 3 4B,direct,agreement_4_0,180,128,132,71.111111,73.333333,2.222222,0.5,4.285714
+google/gemma-3-4b-it,Gemma 3 4B,direct,agreement_3_1,320,191,188,59.6875,58.75,-0.9375,-2.941721,0.645161
+google/gemma-3-12b-it,Gemma 3 12B,direct,agreement,500,354,357,70.8,71.4,0.6,-0.377358,1.8
+google/gemma-3-12b-it,Gemma 3 12B,direct,order_change,250,76,75,30.4,30.0,-0.4,-2.44898,1.6
+google/gemma-3-12b-it,Gemma 3 12B,direct,seed_change,1000,16,14,1.6,1.4,-0.2,-2.040816,1.6
+google/gemma-3-12b-it,Gemma 3 12B,direct,first,500,234,233,46.8,46.6,-0.2,-1.372549,0.769231
+google/gemma-3-12b-it,Gemma 3 12B,direct,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+google/gemma-3-12b-it,Gemma 3 12B,direct,agreement_4_0,180,153,155,85.0,86.111111,1.111111,0.0,3.75
+google/gemma-3-12b-it,Gemma 3 12B,direct,agreement_3_1,320,201,202,62.8125,63.125,0.3125,-0.690271,1.388889
+mistralai/mistral-nemo,Mistral Nemo,direct,agreement,444,278,280,62.612613,63.063063,0.45045,-2.325853,3.181818
+mistralai/mistral-nemo,Mistral Nemo,direct,order_change,222,100,106,45.045045,47.747748,2.702703,-2.727273,8.40708
+mistralai/mistral-nemo,Mistral Nemo,direct,seed_change,794,106,194,13.350126,24.433249,11.083123,7.345293,15.109977
+mistralai/mistral-nemo,Mistral Nemo,direct,first,444,208,216,46.846847,48.648649,1.801802,-1.777778,5.411255
+mistralai/mistral-nemo,Mistral Nemo,direct,longer,444,246,246,55.405405,55.405405,0.0,0.0,0.0
+mistralai/mistral-nemo,Mistral Nemo,direct,agreement_4_0,160,115,112,71.875,70.0,-1.875,-5.494505,1.724138
+mistralai/mistral-nemo,Mistral Nemo,direct,agreement_3_1,284,163,168,57.394366,59.15493,1.760563,-2.055078,5.51953
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,direct,agreement,494,388,371,78.54251,75.101215,-3.441296,-5.823293,-1.020408
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,direct,order_change,247,76,101,30.769231,40.890688,10.121457,5.928854,14.516129
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,direct,seed_change,976,146,210,14.959016,21.516393,6.557377,3.030303,10.23229
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,direct,first,494,221,228,44.736842,46.153846,1.417004,-1.394422,4.065159
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,direct,longer,494,276,276,55.870445,55.870445,0.0,0.0,0.0
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,direct,agreement_4_0,176,147,136,83.522727,77.272727,-6.25,-10.156581,-2.352711
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,direct,agreement_3_1,318,241,235,75.786164,73.899371,-1.886792,-4.676259,1.052771
+microsoft/phi-4,Phi-4,direct,agreement,420,325,321,77.380952,76.428571,-0.952381,-3.066038,0.934579
+microsoft/phi-4,Phi-4,direct,order_change,210,49,59,23.333333,28.095238,4.761905,1.435407,8.962264
+microsoft/phi-4,Phi-4,direct,seed_change,714,48,65,6.722689,9.103641,2.380952,-0.394737,5.758445
+microsoft/phi-4,Phi-4,direct,first,420,205,207,48.809524,49.285714,0.47619,-1.146789,2.380952
+microsoft/phi-4,Phi-4,direct,longer,420,230,230,54.761905,54.761905,0.0,0.0,0.0
+microsoft/phi-4,Phi-4,direct,agreement_4_0,150,128,125,85.333333,83.333333,-2.0,-7.575758,2.702703
+microsoft/phi-4,Phi-4,direct,agreement_3_1,270,197,196,72.962963,72.592593,-0.37037,-1.652893,0.862069
+macro,Среднее по моделям,direct,agreement,,,,74.422684,73.698984,-0.7237,-1.254713,-0.179863
+macro,Среднее по моделям,direct,order_change,,,,30.186331,32.894269,2.707938,1.554363,3.870997
+macro,Среднее по моделям,direct,seed_change,,,,7.073611,10.52916,3.455549,2.6305,4.29957
+macro,Среднее по моделям,direct,first,,,,46.865075,47.353739,0.488664,-0.073602,1.081242
+macro,Среднее по моделям,direct,longer,,,,55.88434,55.88434,0.0,0.0,0.0
+macro,Среднее по моделям,direct,agreement_4_0,,,,81.271974,80.015674,-1.2563,-2.018792,-0.399932
+macro,Среднее по моделям,direct,agreement_3_1,,,,70.565164,70.141194,-0.42397,-1.138295,0.315024
+sber/gigachat-4,GigaChat 4,rubric,agreement,500,387,388,77.4,77.6,0.2,-3.469388,4.038462
+sber/gigachat-4,GigaChat 4,rubric,order_change,250,55,48,22.0,19.2,-2.8,-9.387755,3.529412
+sber/gigachat-4,GigaChat 4,rubric,seed_change,1000,96,106,9.6,10.6,1.0,-3.601346,5.4
+sber/gigachat-4,GigaChat 4,rubric,first,500,257,254,51.4,50.8,-0.6,-3.8,3.0
+sber/gigachat-4,GigaChat 4,rubric,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+sber/gigachat-4,GigaChat 4,rubric,agreement_4_0,180,147,143,81.666667,79.444444,-2.222222,-8.75,4.0
+sber/gigachat-4,GigaChat 4,rubric,agreement_3_1,320,240,245,75.0,76.5625,1.5625,-2.758621,6.388889
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,rubric,agreement,498,401,396,80.522088,79.518072,-1.004016,-3.877551,2.040816
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,rubric,order_change,249,63,68,25.301205,27.309237,2.008032,-3.952569,7.509881
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,rubric,seed_change,992,54,110,5.443548,11.08871,5.645161,2.165354,9.475806
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,rubric,first,498,208,209,41.767068,41.967871,0.200803,-2.44898,3.061224
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,rubric,longer,498,280,280,56.2249,56.2249,0.0,0.0,0.0
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,rubric,agreement_4_0,180,152,146,84.444444,81.111111,-3.333333,-8.095238,0.714286
+sber/gigachat-3.5-ultra,GigaChat 3.5 Ultra,rubric,agreement_3_1,318,249,250,78.301887,78.616352,0.314465,-3.515763,4.545455
+openai/gpt-4o-mini,GPT-4o mini,rubric,agreement,500,380,372,76.0,74.4,-1.6,-4.0,0.612245
+openai/gpt-4o-mini,GPT-4o mini,rubric,order_change,250,88,94,35.2,37.6,2.4,-1.176471,6.122449
+openai/gpt-4o-mini,GPT-4o mini,rubric,seed_change,1000,62,110,6.2,11.0,4.8,2.040816,7.843137
+openai/gpt-4o-mini,GPT-4o mini,rubric,first,500,224,224,44.8,44.8,0.0,-2.54902,2.44898
+openai/gpt-4o-mini,GPT-4o mini,rubric,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+openai/gpt-4o-mini,GPT-4o mini,rubric,agreement_4_0,180,150,142,83.333333,78.888889,-4.444444,-9.0,-0.588235
+openai/gpt-4o-mini,GPT-4o mini,rubric,agreement_3_1,320,230,230,71.875,71.875,0.0,-2.333333,2.258065
+openai/gpt-4.1-mini,GPT-4.1 mini,rubric,agreement,496,392,400,79.032258,80.645161,1.612903,0.204082,3.292181
+openai/gpt-4.1-mini,GPT-4.1 mini,rubric,order_change,248,48,44,19.354839,17.741935,-1.612903,-5.0,1.22449
+openai/gpt-4.1-mini,GPT-4.1 mini,rubric,seed_change,984,14,34,1.422764,3.455285,2.03252,0.395179,4.077363
+openai/gpt-4.1-mini,GPT-4.1 mini,rubric,first,496,238,238,47.983871,47.983871,0.0,-1.587302,1.639513
+openai/gpt-4.1-mini,GPT-4.1 mini,rubric,longer,496,278,278,56.048387,56.048387,0.0,0.0,0.0
+openai/gpt-4.1-mini,GPT-4.1 mini,rubric,agreement_4_0,180,145,148,80.555556,82.222222,1.666667,0.0,4.444444
+openai/gpt-4.1-mini,GPT-4.1 mini,rubric,agreement_3_1,316,247,252,78.164557,79.746835,1.582278,-0.287356,3.821656
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,rubric,agreement,500,387,384,77.4,76.8,-0.6,-2.857143,1.2
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,rubric,order_change,250,63,70,25.2,28.0,2.8,-0.816327,7.169811
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,rubric,seed_change,1000,22,38,2.2,3.8,1.6,-0.408163,3.8
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,rubric,first,500,233,224,46.6,44.8,-1.8,-4.0,-0.196078
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,rubric,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,rubric,agreement_4_0,180,153,155,85.0,86.111111,1.111111,0.0,3.75
+qwen/qwen3-30b-a3b-instruct-2507,Qwen3 30B A3B,rubric,agreement_3_1,320,234,229,73.125,71.5625,-1.5625,-4.848485,1.0
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,rubric,agreement,500,404,391,80.8,78.2,-2.6,-4.705882,-0.784314
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,rubric,order_change,250,64,79,25.6,31.6,6.0,2.4,10.204082
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,rubric,seed_change,1000,30,62,3.0,6.2,3.2,0.408163,6.4
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,rubric,first,500,268,273,53.6,54.6,1.0,-0.784314,2.8
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,rubric,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,rubric,agreement_4_0,180,162,155,90.0,86.111111,-3.888889,-8.235294,-0.588235
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL 30B A3B,rubric,agreement_3_1,320,242,236,75.625,73.75,-1.875,-4.333333,0.0
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,rubric,agreement,480,326,323,67.916667,67.291667,-0.625,-4.1841,3.125306
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,rubric,order_change,240,94,105,39.166667,43.75,4.583333,-2.074905,11.157025
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,rubric,seed_change,920,158,213,17.173913,23.152174,5.978261,1.562338,10.666667
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,rubric,first,480,194,207,40.416667,43.125,2.708333,-0.847458,6.779923
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,rubric,longer,480,274,274,57.083333,57.083333,0.0,0.0,0.0
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,rubric,agreement_4_0,174,132,127,75.862069,72.988506,-2.873563,-9.559215,3.472626
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,rubric,agreement_3_1,306,194,196,63.398693,64.052288,0.653595,-3.459119,5.494758
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,rubric,agreement,490,390,383,79.591837,78.163265,-1.428571,-2.8,-0.204082
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,rubric,order_change,245,68,65,27.755102,26.530612,-1.22449,-4.081633,1.25
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,rubric,seed_change,980,18,46,1.836735,4.693878,2.857143,1.086378,4.897959
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,rubric,first,490,255,258,52.040816,52.653061,0.612245,-0.625,2.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,rubric,longer,490,270,270,55.102041,55.102041,0.0,0.0,0.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,rubric,agreement_4_0,180,159,158,88.333333,87.777778,-0.555556,-1.875,0.0
+meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B,rubric,agreement_3_1,310,231,225,74.516129,72.580645,-1.935484,-3.939394,0.0
+google/gemma-3-4b-it,Gemma 3 4B,rubric,agreement,500,361,360,72.2,72.0,-0.2,-1.8,1.346154
+google/gemma-3-4b-it,Gemma 3 4B,rubric,order_change,250,129,132,51.6,52.8,1.2,-1.632653,4.4
+google/gemma-3-4b-it,Gemma 3 4B,rubric,seed_change,1000,22,52,2.2,5.2,3.0,0.980392,5.510204
+google/gemma-3-4b-it,Gemma 3 4B,rubric,first,500,309,312,61.8,62.4,0.6,-0.816327,2.156863
+google/gemma-3-4b-it,Gemma 3 4B,rubric,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+google/gemma-3-4b-it,Gemma 3 4B,rubric,agreement_4_0,180,140,140,77.777778,77.777778,0.0,-3.157895,3.157895
+google/gemma-3-4b-it,Gemma 3 4B,rubric,agreement_3_1,320,221,220,69.0625,68.75,-0.3125,-2.068966,1.176471
+google/gemma-3-12b-it,Gemma 3 12B,rubric,agreement,500,374,371,74.8,74.2,-0.6,-2.2,0.6
+google/gemma-3-12b-it,Gemma 3 12B,rubric,order_change,250,64,67,25.6,26.8,1.2,-1.2,4.4
+google/gemma-3-12b-it,Gemma 3 12B,rubric,seed_change,1000,4,26,0.4,2.6,2.2,0.408163,4.285714
+google/gemma-3-12b-it,Gemma 3 12B,rubric,first,500,224,221,44.8,44.2,-0.6,-2.2,0.6
+google/gemma-3-12b-it,Gemma 3 12B,rubric,longer,500,280,280,56.0,56.0,0.0,0.0,0.0
+google/gemma-3-12b-it,Gemma 3 12B,rubric,agreement_4_0,180,160,160,88.888889,88.888889,0.0,-1.578947,1.578947
+google/gemma-3-12b-it,Gemma 3 12B,rubric,agreement_3_1,320,214,211,66.875,65.9375,-0.9375,-3.243243,0.666667
+mistralai/mistral-nemo,Mistral Nemo,rubric,agreement,444,295,298,66.441441,67.117117,0.675676,-1.769912,3.125
+mistralai/mistral-nemo,Mistral Nemo,rubric,order_change,222,71,84,31.981982,37.837838,5.855856,1.363636,10.732106
+mistralai/mistral-nemo,Mistral Nemo,rubric,seed_change,794,101,142,12.720403,17.884131,5.163728,1.591512,9.126152
+mistralai/mistral-nemo,Mistral Nemo,rubric,first,444,235,234,52.927928,52.702703,-0.225225,-2.073733,1.746725
+mistralai/mistral-nemo,Mistral Nemo,rubric,longer,444,246,246,55.405405,55.405405,0.0,0.0,0.0
+mistralai/mistral-nemo,Mistral Nemo,rubric,agreement_4_0,160,126,123,78.75,76.875,-1.875,-4.761905,0.724638
+mistralai/mistral-nemo,Mistral Nemo,rubric,agreement_3_1,284,169,175,59.507042,61.619718,2.112676,-1.219512,5.652174
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,rubric,agreement,494,374,367,75.708502,74.291498,-1.417004,-4.338843,1.405622
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,rubric,order_change,247,66,87,26.720648,35.222672,8.502024,3.557312,13.877551
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,rubric,seed_change,976,99,172,10.143443,17.622951,7.479508,3.612949,11.890367
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,rubric,first,494,215,214,43.522267,43.319838,-0.202429,-2.822581,2.282158
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,rubric,longer,494,276,276,55.870445,55.870445,0.0,0.0,0.0
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,rubric,agreement_4_0,176,149,148,84.659091,84.090909,-0.568182,-2.597403,1.315789
+mistralai/mistral-small-3.2-24b-instruct,Mistral Small 3.2,rubric,agreement_3_1,318,225,219,70.754717,68.867925,-1.886792,-6.333333,2.380952
+microsoft/phi-4,Phi-4,rubric,agreement,420,328,319,78.095238,75.952381,-2.142857,-4.30622,-0.236967
+microsoft/phi-4,Phi-4,rubric,order_change,210,52,63,24.761905,30.0,5.238095,1.435407,9.478673
+microsoft/phi-4,Phi-4,rubric,seed_change,714,41,75,5.742297,10.504202,4.761905,1.697465,8.288805
+microsoft/phi-4,Phi-4,rubric,first,420,190,187,45.238095,44.52381,-0.714286,-2.392344,0.956938
+microsoft/phi-4,Phi-4,rubric,longer,420,230,230,54.761905,54.761905,0.0,0.0,0.0
+microsoft/phi-4,Phi-4,rubric,agreement_4_0,150,126,122,84.0,81.333333,-2.666667,-7.058824,0.877585
+microsoft/phi-4,Phi-4,rubric,agreement_3_1,270,202,197,74.814815,72.962963,-1.851852,-4.365079,0.34965
+macro,Среднее по моделям,rubric,agreement,,,,75.839079,75.090705,-0.748375,-1.544946,0.043561
+macro,Среднее по моделям,rubric,order_change,,,,29.249411,31.87633,2.626919,1.276904,3.961389
+macro,Среднее по моделям,rubric,seed_change,,,,6.006393,9.830871,3.824479,2.878065,4.767087
+macro,Среднее по моделям,rubric,first,,,,48.222824,48.298166,0.075342,-0.514702,0.699176
+macro,Среднее по моделям,rubric,longer,,,,55.88434,55.88434,0.0,0.0,0.0
+macro,Среднее по моделям,rubric,agreement_4_0,,,,83.328551,81.817006,-1.511544,-2.784698,-0.363816
+macro,Среднее по моделям,rubric,agreement_3_1,,,,71.616949,71.298787,-0.318163,-1.314073,0.696858

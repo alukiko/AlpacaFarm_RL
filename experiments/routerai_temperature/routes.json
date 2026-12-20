@@ -1,0 +1,15 @@
+{
+  "mistralai/mistral-small-3.2-24b-instruct": "deepinfra",
+  "sber/gigachat-4": "cloud-ru",
+  "sber/gigachat-3.5-ultra": "cloud-ru",
+  "openai/gpt-4o-mini": "openai",
+  "openai/gpt-4.1-mini": "openai",
+  "qwen/qwen3-30b-a3b-instruct-2507": "nebius",
+  "qwen/qwen3-vl-30b-a3b-instruct": "deepinfra",
+  "meta-llama/llama-3.1-8b-instruct": "deepinfra",
+  "meta-llama/llama-3.3-70b-instruct": "deepinfra",
+  "google/gemma-3-4b-it": "deepinfra",
+  "google/gemma-3-12b-it": "deepinfra",
+  "mistralai/mistral-nemo": "deepinfra",
+  "microsoft/phi-4": "deepinfra"
+}
