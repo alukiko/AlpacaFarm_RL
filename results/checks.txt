@@ -2,9 +2,14 @@ K06 final defense
 Run from the repository root with Python 3.11 or later:
 python scripts/check_submission.py
 
-The checker verifies the P6 presentation, source checksums, sample and vote counts.
-It also checks the Markdown tables against the rebuilt metrics for all 13 judges.
-It rebuilds all 23 CSV, HTML and JSON outputs in a temporary directory, compares
-them with the published results and runs the offline unit tests. No API key is needed.
+The checker verifies source checksums, sample and vote counts, the Markdown
+tables and the 14-slide P6 presentation. It compares all three slide tables
+with results calculated for the two groups of 13 models and checks the
+shared-seed analysis on 43 pairs. It rebuilds the CSV, HTML and JSON files
+under results/ in a temporary directory and runs the offline tests for both
+series. No model calls, API keys or extra packages are needed.
 It normalizes line endings and rounds paired_95 endpoints in seeds.json to
 14 decimals to account for floating-point summation differences between Python versions.
+
+To also regenerate the separate report and bootstrap intervals (requires NumPy)
+python -B experiments/routerai_temperature/report.py

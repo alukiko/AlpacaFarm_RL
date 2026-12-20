@@ -5,14 +5,12 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import re
 import subprocess
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 from pathlib import Path
-from zipfile import ZipFile
 
+from check_slides import auc, check_slides, percent, read_csv
 from run_analysis import run_all
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +31,11 @@ def canonical_bytes(path: Path) -> bytes:
 
 
 def stage_inputs(work: Path) -> None:
+    for name in ("journal.jsonl.gz", "routes.json"):
+        source = TEMPERATURE / name
+        target = work / source.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source.read_bytes())
     for folder in ("src", "scripts", "tests", "data"):
         extensions = {".json", ".jsonl", ".txt"} if folder == "data" else {".py"}
         for path in (ROOT / folder).rglob("*"):
@@ -84,15 +87,19 @@ def check_pilot(work: Path) -> None:
 
 def check_report_tables(work: Path) -> None:
     """Catch missing judges and stale numbers in the published Markdown tables."""
-    with (work / "results/ultra_panel/judges.csv").open(encoding="utf-8-sig") as f:
-        judges = list(csv.DictReader(f))
+    judges = read_csv(work / "results/ultra_panel/judges.csv")
     if len(judges) != 13 or len({r["model"] for r in judges}) != 13:
         raise ValueError("Expected 13 distinct judges in the main comparison")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     criteria = (ROOT / "docs/pilot_judges.md").read_text(encoding="utf-8")
     comparison = (ROOT / "docs/judge_comparison.md").read_text(encoding="utf-8")
+    folder = work / "results/reliability"
+    scores = {
+        r["model"]: r for r in read_csv(folder / "main.csv") if r["group"] == "all"
+    }
     for row in judges:
         model = row["model"]
+        score = scores[model]
         if model.startswith("gpt-"):
             _, version, family = model.split("-")
             model = f"GPT-{version} {family.title()}"
@@ -101,6 +108,12 @@ def check_report_tables(work: Path) -> None:
         prefix = f"| {model} | {errors}/{n}"
         if prefix + " |" not in readme or prefix + " (" not in criteria:
             raise ValueError(f"Check first-presentation errors for {model}")
+        metrics = (
+            f"| {model} | {percent(score['ab'])}% → {percent(score['ba'])}% | "
+            f"{percent(score['s'])}% | {auc(score['auc'])} |"
+        )
+        if metrics not in readme:
+            raise ValueError(f"Check README reliability metrics for {model}")
         full = (
             f"| {model} | {row['base_matches']}/{n} | "
             f"{row['swap_matches']}/{row['swap_valid']} | "
@@ -117,6 +130,16 @@ def check_report_tables(work: Path) -> None:
         )
         if full not in comparison or common not in comparison:
             raise ValueError(f"Check both comparison tables for {model}")
+
+    fields = ("risk_changed", "risk_stable", "review_share", "error_coverage")
+    for row in read_csv(folder / "router43_summary.csv"):
+        prompt = {"direct": "Краткая", "rubric": "Пошаговая"}[row["strategy"]]
+        rates = [f"{float(row[key]):.2%}" for key in fields]
+        values = [prompt, row["temperature"], *rates, auc(row["auc"])]
+        if "| " + " | ".join(values).replace(".", ",") + " |" not in readme:
+            raise ValueError(
+                f"Check README review rates for {prompt}, T={row['temperature']}"
+            )
 
 
 def comparable_result(path: Path) -> bytes:
@@ -158,186 +181,7 @@ def compare_results(work: Path) -> int:
     return len(saved)
 
 
-def roster(page: str) -> set[tuple[str, str]]:
-    """Keep the association between each full name and its student ID."""
-    names = re.findall(
-        r"\b([А-ЯЁ][а-яё-]+ [А-ЯЁ][а-яё-]+ [А-ЯЁ][а-яё-]+)"
-        r"[\s·|,(:—–-]*(?:ИСУ[\s№:]*)?(\d{6})\b",
-        page,
-    )
-    if (
-        "ИСУ" not in page
-        or len(names) != 3
-        or len({name for name, _ in names}) != 3
-        or len({number for _, number in names}) != 3
-    ):
-        raise ValueError("Expected three full names with distinct student IDs")
-    return set(names)
-
-
-def check_temperature_slides(prompts: str, table: list[list[str]]) -> None:
-    """Compare slides 9 and 10 with the separate 13-model RouterAI series."""
-    with (TEMPERATURE / "metrics.csv").open(newline="", encoding="utf-8-sig") as f:
-        rates = {
-            (row["strategy"], row["model"]): row
-            for row in csv.DictReader(f)
-            if row["metric"] == "order_change"
-        }
-
-    def percent(row: dict, key: str) -> str:
-        return f"{float(row[key]):.1f}%".replace(".", ",")
-
-    for strategy in ("direct", "rubric"):
-        row = rates[strategy, "macro"]
-        if any(percent(row, key) not in prompts for key in ("pct_07", "pct_12")):
-            raise ValueError(f"Check {strategy} instruction rates on slide 9")
-
-    if table[0] != ["Модель", "T = 0,7 → 1,2", "Δ, п. п."] * 2:
-        raise ValueError("Check temperature table header on slide 10")
-    expected = {}
-    for (strategy, model), row in rates.items():
-        if strategy != "both":
-            continue
-        label = "Среднее" if model == "macro" else row["label"]
-        shift = f"{percent(row, 'pct_07')} → {percent(row, 'pct_12')}"
-        # Round the original difference only after subtracting the rates.
-        delta = f"{float(row['delta_pp']):+.1f}".replace(".", ",").replace("-", "−")
-        expected[label] = [shift, delta]
-    actual = {row[j]: row[j + 1:j + 3] for row in table[1:] for j in (0, 3)}
-    if len(expected) != 14 or actual != expected:
-        raise ValueError("Check the 13 models and mean on slide 10")
-
-
-def check_sources(slides: ZipFile, i: int, notes: str) -> None:
-    """Resolve visible footer links, excluding notes and unused relationships."""
-    data = "https://huggingface.co/datasets/tatsu-lab/alpaca_eval"
-    raw = data + "/blob/main/alpaca_farm_human_crossannotations.json"
-    shi = "https://doi.org/10.18653/v1/2025.ijcnlp-long.18"
-    wolpert = "https://doi.org/10.1016/S0893-6080(05)80023-1"
-    repo = "https://github.com/alukiko/AlpacaFarm_RL/blob/main/"
-    panel = repo + "experiments/routerai_temperature/"
-    required = {
-        2: [raw, repo + "docs/pilot_data_audit.md"],
-        3: [raw, repo + "docs/judge_trials.md"],
-        4: [raw, shi],
-        5: [raw, shi],
-        6: [repo + "results/ultra_panel/judges.csv"],
-        7: [raw, repo + "docs/judge_comparison.md"],
-        8: [shi, repo + "docs/judge_comparison.md"],
-        9: [panel + "results.md", panel + "metrics.csv"],
-        10: [shi, panel + "metrics.csv"],
-        11: [wolpert, shi, repo + "results/committee/trace.csv"],
-        12: [repo + "README.md"],
-    }
-    rels = ET.fromstring(slides.read(f"ppt/slides/_rels/slide{i}.xml.rels"))
-    targets = {r.get("Id"): r.get("Target") for r in rels if r.get("TargetMode") == "External"}
-    xml = ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml"))
-    visible = set()
-    rel_id = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
-    for shape in xml.findall(".//{*}sp"):
-        offset = shape.find(".//{*}off")
-        # Source captions on the 405 pt canvas begin in the bottom fifth.
-        if offset is None or not 324 <= int(offset.get("y")) / 12700 < 405:
-            continue
-        label = "".join(t.text or "" for t in shape.findall(".//{*}t"))
-        for click in shape.findall(".//{*}hlinkClick"):
-            url = targets.get(click.get(rel_id))
-            if not url or not label.strip():
-                continue
-            if url.startswith("https://doi.org/") and url.removeprefix("https://doi.org/") not in label:
-                raise ValueError(f"DOI caption differs from link on slide {i}")
-            visible.add(url)
-    if missing := set(required[i]) - visible:
-        raise ValueError(f"Missing footer on slide {i}: {sorted(missing)}")
-    if i == 2 and data not in notes:
-        raise ValueError("Missing dataset source in the notes for slide 2")
-
-
-def check_slides(path: Path) -> None:
-    """Verify that the exported defense still has its notes, sources and roster."""
-    with ZipFile(path) as slides:
-
-        def text_of(part: str) -> str:
-            xml = ET.fromstring(slides.read(part))
-            paragraphs = [
-                "".join(node.text or "" for node in p.findall(".//{*}t"))
-                for p in xml.findall(".//{*}p")
-            ]
-            return " ".join(" ".join(paragraphs).split())
-
-        pages = [
-            name
-            for name in slides.namelist()
-            if re.fullmatch(r"ppt/slides/slide\d+.xml", name)
-        ]
-        if slides.testzip() or len(pages) != 12:
-            raise ValueError("Invalid P6 file or slide count")
-        cover = text_of("ppt/slides/slide1.xml")
-        members = roster(cover)
-        if "Команда № 6" not in cover:
-            raise ValueError("Check team number on the cover")
-        sections = [
-            "1. Введение", "1. Введение", "2. Методология и обзор подходов",
-            "3. Реализация", *["4. Результаты и анализ"] * 6,
-            "5. Заключение и выводы",
-        ]
-        for i in range(1, len(pages) + 1):
-            page = text_of(f"ppt/slides/slide{i}.xml")
-            notes = text_of(f"ppt/notesSlides/notesSlide{i}.xml")
-            if (
-                not page.strip()
-                or "К выступлению" not in notes
-                or "Источники" not in notes
-            ):
-                raise ValueError(f"Missing content or speaker notes on slide {i}")
-            if i == 1:
-                continue
-            if sections[i - 2] not in page:
-                raise ValueError(f"Missing section marker on slide {i}")
-            check_sources(slides, i, notes)
-            if i == 2 and not re.search(
-                r"Постановка задачи.*Цель.*Актуальность.*Используемые данные", page
-            ):
-                raise ValueError("Expected the ordered introduction after the cover")
-            if i == 3 and "Какие эксперименты мы провели" not in page:
-                raise ValueError("Expected the experiment overview after the introduction")
-            if i == 4 and not all(term in page for term in (
-                "Shi et al. (2025)", "MTBench", "DevBench", "Наш эксперимент",
-                "AlpacaFarm", "большинством людей", "Число совпадений с большинством",
-                "Число оценок без пропусков", "× 100%",
-            )):
-                raise ValueError("Expected a concrete literature comparison on slide 4")
-            if i == 5 and not all(term in page for term in (
-                "Отбор пар", "Показ ответов", "Разбор ответа", "Подсчёт метрик",
-            )):
-                raise ValueError("Missing experimental stages on slide 5")
-            if i == 6 and "Правило длины" not in page:
-                raise ValueError("Expected the length baseline alongside the judges")
-            if i == 8 and not all(term in page for term in ("4,5%", "30,6%")):
-                raise ValueError("Check repeat and swap rates on slide 8")
-            if i in (6, 7, 10):
-                xml = ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml"))
-                rows = [
-                    ["".join(node.text or "" for node in cell.findall(".//{*}t"))
-                     for cell in row.findall("{*}tc")]
-                    for row in xml.findall(".//{*}tbl/{*}tr")
-                ]
-                if len(rows) != 8 or any(len(row) != 6 for row in rows):
-                    raise ValueError(f"Missing comparison table on slide {i}")
-                if i == 10:
-                    check_temperature_slides(text_of("ppt/slides/slide9.xml"), rows)
-            if i == 11 and not all(
-                term in page for term in ("Astra", "Ultra", "68,1%", "82,9%", "188", "158")
-            ):
-                raise ValueError("Check review coverage and agreement on slide 11")
-        if not all(term in page for term in ("Итоги", "Ограничения", "Практическое применение")):
-            raise ValueError("Expected findings, limitations and practical use on the final slide")
-        if roster(page) != members:
-            raise ValueError("Full names and IDs on the cover and final slide must match")
-
-
 def main() -> None:
-    check_slides(ROOT / "docs" / "K06_P6.pptx")
     python = [sys.executable, "-B", "-E", "-s", "-X", "utf8"]
     subprocess.run([*python, TEMPERATURE / "test_panel.py"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(prefix="k06-") as directory:
@@ -346,6 +190,7 @@ def main() -> None:
         run_all(work)
         check_pilot(work)
         check_report_tables(work)
+        check_slides(ROOT / "docs" / "K06_P6.pptx", work / "results")
         count = compare_results(work)
         subprocess.run(
             [*python, "-m", "unittest", "discover", "-s", "tests"], cwd=work, check=True
