@@ -1,0 +1,4 @@
+# Offline report. The verification tests use only the standard library.
+numpy>=1.26,<3
+# Only for an explicitly requested paid collection.
+requests>=2.32.5,<3
